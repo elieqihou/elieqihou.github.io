@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提马早报 · 2026.12.19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Noto+Serif+JP:wght@600;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+ES:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 工作日默认版令牌（节气/节日主题由 apply_theme.py 追加覆盖，勿把主题色写死在这里） */
+    --paper: #f7f3ec;
+    --ink: #1c1b17;
+    --ink-soft: #4c4a42;
+    --ink-faint: #8a867a;
+    --line: #d9d2c3;
+    --card: #fffdf8;
+    --accent: #1c1b17; --accent-soft: #4c4a42;
+    --seal: #9e2b25;
+    --c-intl: #1d4ed8; --c-intl-deep: #1e3fa8;
+    --c-dom: #cf2f1e; --c-dom-deep: #a02315;
+    --c-fin: #b45309; --c-fin-deep: #8a3f06;
+    --c-spo: #15803d; --c-spo-deep: #105c2c;
+    --c-hot: #6d28d9; --c-hot-deep: #551dab;
+    --c-ent: #db2777; --c-ent-deep: #ab1d5d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Noto Sans SC", "Noto Sans JP", "Noto Sans ES", sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    padding: 0 16px 48px;
+    position: relative;
+  }
+  html[lang="ja"] body { font-family: "Noto Sans JP", "Noto Sans SC", sans-serif; }
+  html[lang="es"] body { font-family: "Noto Sans ES", "Noto Sans SC", sans-serif; }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
+
+  /* ===== 报头 ===== */
+  .masthead { padding: 34px 0 0; border-bottom: 3px double var(--accent); }
+  .mast-meta {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    border-bottom: 1px solid var(--line); padding-bottom: 10px;
+    font-size: 12.5px; letter-spacing: .18em; color: var(--ink-faint);
+  }
+  .mast-meta-right { display: inline-flex; align-items: center; gap: 12px; }
+  .mast-meta .kicker { font-weight: 700; color: var(--ink-soft); }
+  .mast-meta .kicker small { font-weight: 400; letter-spacing: .3em; margin-left: 8px; color: var(--ink-faint); }
+  .mast-title-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 24px; padding: 26px 0 22px;
+  }
+  .mast-brand { display: flex; align-items: flex-end; gap: 20px; }
+  .mast-seal { width: clamp(54px, 7.5vw, 82px); height: auto; flex: none; }
+  .mast-title {
+    font-family: "Noto Serif SC", "Noto Serif JP", serif; font-weight: 900;
+    font-size: clamp(44px, 7vw, 76px); line-height: 1.05; letter-spacing: .1em;
+  }
+  .mast-title em { font-style: normal; color: var(--c-dom); }
+  .mast-side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .mast-date {
+    font-family: "Playfair Display", serif; font-style: italic; font-weight: 600;
+    font-size: clamp(30px, 4.6vw, 52px); color: var(--ink); white-space: nowrap; line-height: 1;
+  }
+  .mast-date small {
+    display: block; font-family: "Noto Sans SC", sans-serif; font-style: normal;
+    font-size: 12px; letter-spacing: .3em; color: var(--accent); margin-top: 8px; text-align: right;
+  }
+
+  /* ===== 语言切换（国旗触发 + 下拉） ===== */
+  .lang-switch { position: relative; display: inline-block; }
+  .lang-trigger {
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 999px;
+    padding: 3px 9px 3px 4px; font-family: inherit; color: var(--ink-soft);
+    transition: border-color .18s ease, color .18s ease;
+  }
+  .lang-trigger:hover { border-color: var(--accent); color: var(--accent); }
+  .lang-switch.open .lang-trigger { border-color: var(--accent); }
+  .lang-trigger .caret { font-size: 9px; line-height: 1; opacity: .7; }
+  .fl {
+    display: block; width: 22px; height: 15px; border-radius: 2px; flex: none;
+    box-shadow: 0 0 0 1px rgba(28, 27, 23, .14);
+  }
+  .lang-menu {
+    position: absolute; top: calc(100% + 8px); right: 0; z-index: 70;
+    min-width: 150px; padding: 6px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 18px 44px -18px rgba(28, 27, 23, .45), 0 2px 8px rgba(28, 27, 23, .06);
+    display: none; animation: langIn .16s ease both;
+  }
+  .lang-switch.open .lang-menu { display: block; }
+  @keyframes langIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .lang-item {
+    display: flex; align-items: center; gap: 10px; width: 100%; cursor: pointer;
+    background: transparent; border: none; border-radius: 8px; padding: 7px 9px;
+    font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink-soft);
+    text-align: left; transition: background .16s ease, color .16s ease;
+  }
+  .lang-item:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
+  .lang-item.sel { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .lang-item .lbl { letter-spacing: .02em; }
+
+  /* ===== 往期日历 ===== */
+  .cal-anchor { position: relative; }
+  .cal-link {
+    display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: .1em;
+    color: var(--ink-soft); background: var(--card);
+    border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 15px 5px 12px;
+    transition: all .2s ease;
+  }
+  .cal-link:hover { border-color: var(--accent); color: var(--accent); }
+  .cal-link svg { width: 14px; height: 14px; display: block; }
+  .cal-pop {
+    position: absolute; top: calc(100% + 10px); right: 0; z-index: 60;
+    width: 274px; padding: 14px 14px 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 18px 44px -18px rgba(28, 27, 23, .45), 0 2px 8px rgba(28, 27, 23, .06);
+    animation: calIn .18s ease both;
+  }
+  .cal-pop[hidden] { display: none; }
+  @keyframes calIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .cal-title { font-size: 14px; font-weight: 700; letter-spacing: .08em; color: var(--ink); }
+  .cal-nav {
+    width: 26px; height: 26px; line-height: 1; cursor: pointer;
+    font-family: inherit; font-size: 17px; color: var(--ink-soft);
+    background: transparent; border: 1px solid var(--line); border-radius: 8px;
+    transition: all .18s ease;
+  }
+  .cal-nav:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-week span {
+    text-align: center; font-size: 11px; letter-spacing: .06em;
+    color: var(--ink-faint); padding-bottom: 6px;
+  }
+  .cal-cell {
+    position: relative; height: 32px; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: var(--ink-faint); border-radius: 8px;
+    transition: background .18s ease, color .18s ease;
+  }
+  .cal-cell.is-empty { visibility: hidden; }
+  .cal-cell.has { color: var(--ink); font-weight: 700; cursor: pointer; }
+  .cal-cell.has::after {
+    content: ""; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 4px; border-radius: 50%; background: var(--accent);
+  }
+  .cal-cell.has:hover, .cal-cell.has:focus-visible {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent); outline: none;
+  }
+  .cal-cell.is-today { box-shadow: inset 0 0 0 1.5px var(--line); color: var(--ink-soft); }
+  .cal-foot {
+    margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line);
+    font-size: 11.5px; color: var(--ink-faint); letter-spacing: .04em;
+  }
+
+  /* ===== 导航 ===== */
+  .nav-chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 0 18px; }
+  .nav-chips a {
+    text-decoration: none; font-size: 13.5px; font-weight: 700; letter-spacing: .08em;
+    color: var(--ink-soft); border: 1.5px solid var(--line);
+    border-radius: 999px; padding: 5px 16px; transition: all .2s ease;
+  }
+  .nav-chips a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .nav-chips a.chip-pick { border-color: #0f766e; color: #0b5a54; }
+  .nav-chips a.chip-pick:hover { background: #0f766e; color: #fff; }
+
+  /* ===== 精选 ===== */
+  .spotlight {
+    margin-top: 30px; border-radius: 18px; overflow: hidden;
+    background: linear-gradient(120deg, #0f766e 0%, #115e59 46%, #134e4a 100%);
+    color: #f2fbfa; padding: 34px 38px 30px; position: relative;
+    box-shadow: 0 18px 44px -18px rgba(15, 118, 110, .55);
+  }
+  .spotlight::after {
+    content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.14), transparent 68%);
+  }
+  .spotlight .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .3em;
+    border: 1.5px solid rgba(242, 251, 250, .55); border-radius: 999px;
+    padding: 5px 18px 5px 20px; margin-bottom: 18px;
+  }
+  .spotlight .badge i {
+    width: 8px; height: 8px; border-radius: 50%; background: #5eead4; display: inline-block;
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1);} 50% { opacity: .45; transform: scale(.78);} }
+  .spotlight h2 {
+    font-family: "Noto Serif SC", "Noto Serif JP", serif; font-weight: 900;
+    font-size: clamp(24px, 3.4vw, 34px); line-height: 1.35; margin-bottom: 14px;
+  }
+  .spotlight h2 .hl { color: #99f6e4; border-bottom: 3px solid rgba(153, 246, 228, .5); padding-bottom: 2px; }
+  .spotlight .body { font-size: 15px; color: #d3efec; max-width: 62em; }
+  .spotlight .why {
+    margin-top: 18px; padding: 14px 18px; border-left: 3px solid #5eead4;
+    background: rgba(255,255,255,.07); border-radius: 0 10px 10px 0;
+    font-size: 14px; color: #e8fbf9; max-width: 62em;
+  }
+  .spotlight .why b { color: #99f6e4; font-weight: 700; }
+
+  /* ===== 分类卡片 ===== */
+  .grid { margin-top: 30px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } .spotlight { padding: 26px 22px; } }
+  .card {
+    background: var(--card); border-radius: 4px 4px 14px 14px;
+    box-shadow: 0 1px 3px rgba(28, 27, 23, .07), 0 12px 30px -22px rgba(28,27,23,.35);
+    padding: 24px 26px 12px; position: relative; border-top: 6px solid var(--ac);
+    animation: rise .6s ease both;
+  }
+  .card:nth-child(1) { animation-delay: .05s; } .card:nth-child(2) { animation-delay: .12s; }
+  .card:nth-child(3) { animation-delay: .19s; } .card:nth-child(4) { animation-delay: .26s; }
+  .card:nth-child(5) { animation-delay: .33s; } .card:nth-child(6) { animation-delay: .40s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px);} to { opacity: 1; transform: none;} }
+  .card:hover { transform: translateY(-3px); transition: transform .25s ease; }
+  .sec-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 6px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+  .sec-num { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 26px; color: var(--ac); line-height: 1; }
+  .sec-head h3 { font-family: "Noto Serif SC", "Noto Serif JP", serif; font-weight: 900; font-size: 21px; letter-spacing: .1em; color: var(--ink); }
+  .sec-head .en { margin-left: auto; font-size: 11px; letter-spacing: .22em; color: var(--ink-faint); text-transform: uppercase; }
+  .item { padding: 14px 0 12px; border-bottom: 1px dashed var(--line); }
+  .item:last-child { border-bottom: none; }
+  .item .idx { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 15px; color: var(--ac); margin-right: 8px; }
+  .item .t { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+  .item .t .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; color: #fff;
+    background: var(--ac); border-radius: 3px; padding: 1px 7px; margin-right: 7px;
+    vertical-align: 2px; letter-spacing: .06em;
+  }
+  .item .d { margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
+  .item .why {
+    margin-top: 9px; font-size: 13.5px; color: var(--ink-faint);
+    padding: 8px 12px; border-left: 3px solid var(--ac);
+    background: color-mix(in srgb, var(--ac) 6%, transparent);
+    border-radius: 0 8px 8px 0;
+  }
+  .item .why b { color: var(--ac-deep); font-weight: 700; }
+  .risk { margin-top: 40px; text-align: center; font-size: 12.5px; color: var(--ink-faint); letter-spacing: .08em; }
+
+  /* 标题外链（Bing 搜索） */
+  .item .t a.lk, .spotlight h2 a.lk {
+    color: inherit; text-decoration: underline;
+    text-decoration-thickness: 1px; text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+    transition: text-decoration-color .18s ease, color .18s ease;
+  }
+  .item .t a.lk:hover { color: var(--ac-deep); text-decoration-color: currentColor; }
+  .spotlight h2 a.lk { text-decoration-color: rgba(242, 251, 250, .35); }
+  .spotlight h2 a.lk:hover { text-decoration-color: rgba(242, 251, 250, .95); }
+
+  .noscript-note { padding: 40px 0; text-align: center; color: var(--ink-faint); }
+
+  @media (max-width: 640px) {
+    .mast-title-row { flex-wrap: wrap; }
+    .mast-side { align-items: flex-start; }
+    .cal-pop { right: auto; left: 0; }
+  }
+</style>
+<style id="theme-css">
+/* 周末版 */
+  /* 周末版：版面更松弛 */
+  :root { --paper:#f7f3ec; --line:#d9d2c3; }
+  .card { border-radius: 6px 6px 16px 16px; }
+  body { line-height: 1.76; }
+  .item { padding: 16px 0 13px; }
+</style>
+
+<link rel="icon" type="image/svg+xml" href="/logo-seal.svg">
+<script src="/tracker.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="mast-meta">
+      <span class="kicker">提马早报<small>TIMAB DAILY</small></span>
+      <span class="mast-meta-right">
+        <span id="metaRow">星期六 · 农历十一月十一 · timab.cn</span>
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="语言切换"></div>
+      </span>
+    </div>
+    <div class="mast-title-row">
+      <div class="mast-brand">
+        <svg class="mast-seal" viewBox="0 0 240 240" role="img" aria-label="提马早报印章标">
+          <rect x="16" y="16" width="208" height="208" rx="20" fill="var(--seal, #9e2b25)"/>
+          <rect x="34" y="34" width="172" height="172" rx="10" fill="none" stroke="var(--paper, #f7f3ec)" stroke-width="5" opacity=".85"/>
+          <g font-family="Noto Serif SC, STSong, SimSun, serif" font-weight="900" font-size="74"
+             fill="var(--paper, #f7f3ec)" text-anchor="middle" dominant-baseline="central">
+            <text x="83" y="86">提</text>
+            <text x="157" y="86">马</text>
+            <text x="83" y="160">早</text>
+            <text x="157" y="160">报</text>
+          </g>
+        </svg>
+        <h1 class="mast-title">提马<em>早报</em></h1>
+      </div>
+      <div class="mast-side">
+        <div class="mast-date" id="mastDate">2026.12.19<small>DAILY BRIEFING</small></div>
+        <div class="cal-anchor">
+          <button class="cal-link" id="calBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+              <path d="M3 10h18M8 3v4M16 3v4"></path>
+            </svg><span id="calBtnText">往期日历</span>
+          </button>
+          <div class="cal-pop" id="calPop" role="dialog" aria-label="往期日历" hidden>
+            <div class="cal-head">
+              <button class="cal-nav" id="calPrev" type="button" aria-label="上一个月">‹</button>
+              <span class="cal-title" id="calTitle"></span>
+              <button class="cal-nav" id="calNext" type="button" aria-label="下一个月">›</button>
+            </div>
+            <div class="cal-week" id="calWeek"></div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-foot" id="calFoot">带圆点的日期可查看当日存档</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-chips" id="navChips">
+      <a class="chip-pick" href="#pick" data-nav="pick">精选</a>
+      <a href="#intl" data-nav="intl" style="border-color:#1d4ed8;color:#1e3fa8">国际时事</a>
+      <a href="#dom" data-nav="dom" style="border-color:#cf2f1e;color:#a02315">国内要闻</a>
+      <a href="#fin" data-nav="fin" style="border-color:#b45309;color:#8a3f06">金融要闻</a>
+      <a href="#spo" data-nav="spo" style="border-color:#15803d;color:#105c2c">体育竞技</a>
+      <a href="#hot" data-nav="hot" style="border-color:#6d28d9;color:#551dab">网络热点</a>
+      <a href="#ent" data-nav="ent" style="border-color:#db2777;color:#ab1d5d">娱乐八卦</a>
+    </nav>
+  </header>
+
+  <div id="content"><noscript class="noscript-note">本页内容需启用 JavaScript 查看。</noscript></div>
+
+  <footer class="risk" id="risk">风险提示：本简报仅作信息汇总，其中涉及的数据不构成任何投资建议。</footer>
+</div>
+
+<script>
+(function () {
+  /* ===== 数据（每日构建时由 build_i18n.py 注入，缺语言回退中文） ===== */
+  var PAGE_DATE = "2026-12-19";
+  var ARCHIVE_DATES = [/*__ARCHIVE_DATES__*/"260923", "260924", "260925", "260926", "260927", "260928", "260929", "260930", "261001", "261002", "261003", "261004", "261005", "261006", "261007", "261008", "261009", "261010", "261011", "261012", "261013", "261014", "261015", "261016", "261017", "261018", "261019", "261020", "261021", "261022", "261023", "261024", "261025", "261026", "261027", "261028", "261029", "261030", "261031", "261101", "261102", "261103", "261104", "261105", "261106", "261107", "261108", "261109", "261110", "261111", "261112", "261113", "261114", "261115", "261116", "261117", "261118", "261119", "261120", "261121", "261122", "261123", "261124", "261125", "261126", "261127", "261128", "261129", "261130", "261201", "261202", "261203", "261204", "261205", "261206", "261207", "261208", "261209", "261210", "261211", "261212", "261213", "261214", "261215", "261216", "261217", "261218"/*__END__*/];
+  var BRIEFING = /*__BRIEFING_DATA__*/{"date": "2026-12-19", "meta": {"zh": "星期六 · 农历十一月十一 · timab.cn", "en": "Saturday · 11th day of the 11th lunar month · timab.cn", "es": "Sábado · día 11 del undécimo mes lunar · timab.cn", "ja": "土曜日 · 旧暦十一月十一日 · timab.cn"}, "spotlight": {"badge": {"zh": "精 选", "en": "SPOTLIGHT", "es": "DESTACADO", "ja": "注目"}, "title": {"zh": "347万人今天走进考研考场：985高校“本研倒挂”，研究生已是本科生的近三倍", "en": "3.47 million sit the postgraduate exam today: at 985 universities, graduate students now outnumber undergraduates nearly three to one", "es": "3,47 millones de personas se examinan hoy para el posgrado: en las universidades 985 los estudiantes de máster casi triplican a los de grado", "ja": "本日347万人が大学院入試へ　「本研逆転」進む985校、院生は学部生の約3倍に"}, "hl": {"zh": "本研倒挂", "en": "outnumber undergraduates", "es": "casi triplican a los de grado", "ja": "本研逆転"}, "body": {"zh": "12月19日至20日，2027年全国硕士研究生招生考试初试举行，报名人数347万，较上一年增加4万。与此同时，“大多数985高校已本研倒挂”登上热搜：复旦大学2026级研究生新生13664人、本科新生约5100人，研本比约2.68比1；北京航空航天大学本科新生4307人、研究生新生约1万人；南京大学本科新生4431人、研究生新生9560人。数据显示，2017年至2025年硕士研究生招生增长71.25%，2027年复旦、浙大、人大、华中科技大学等16所985高校研究生拟招生名额继续增加。全国考研报名人数在2023年达到474万峰值后连续三年回落至2026年的343万，2027年小幅回升4万。", "en": "The preliminary test for the 2027 national master's entrance examination is held on December 19 and 20, with 3.47 million candidates registered, 40,000 more than a year earlier. At the same time, the observation that graduate students now outnumber undergraduates at most top 985 universities has become a trending topic: Fudan University enrolled 13,664 new graduate students and about 5,100 undergraduates in 2026, a ratio of roughly 2.68 to 1; Beihang University took in 4,307 undergraduates and about 10,000 graduate students; Nanjing University enrolled 4,431 undergraduates and 9,560 graduate students. Master's admissions rose 71.25 percent from 2017 to 2025, and 16 leading universities including Fudan, Zhejiang, Renmin and Huazhong University of Science and Technology plan further graduate expansion for 2027. Registrations peaked at 4.74 million in 2023, fell for three consecutive years to 3.43 million in 2026 and edged up by 40,000 this year.", "es": "Las pruebas preliminares del examen nacional de acceso al máster de 2027 se celebran el 19 y 20 de diciembre, con 3,47 millones de inscritos, 40.000 más que el año anterior. Al mismo tiempo, se ha vuelto tendencia la constatación de que en la mayoría de las universidades de élite del grupo 985 hay más estudiantes de posgrado que de grado: la Universidad de Fudan matriculó en 2026 a 13.664 nuevos estudiantes de posgrado y unos 5.100 de grado, una proporción cercana a 2,68 a 1; la Universidad Beihang, a 4.307 de grado y unos 10.000 de posgrado; la Universidad de Nanjing, a 4.431 de grado y 9.560 de posgrado. Las admisiones de máster crecieron un 71,25 % entre 2017 y 2025, y 16 universidades destacadas, entre ellas Fudan, Zhejiang, Renmin y Huazhong, prevén ampliar plazas en 2027. Las inscripciones al examen llegaron a 4,74 millones en 2023, bajaron tres años seguidos hasta 3,43 millones en 2026 y este año suben en 40.000.", "ja": "2027年全国修士課程入学試験の初試が12月19日と20日に行われ、出願者は347万人と前年より4万人増えた。一方、「ほとんどの985校で大学院生が学部生を上回る」という話題も検索上位に浮上。復旦大学は2026年度に大学院新入生1万3,664人、学部新入生約5,100人で、院生と学部生の比率は約2.68対1。北京航空航天大学は学部4,307人に対し大学院約1万人、南京大学は学部4,431人に対し大学院9,560人だった。大学院修士課程の募集は2017年から2025年までに71.25%増え、2027年も復旦、浙江、人民、華中科技など16校が院生の募集枠を増やす。全国の出願者数は2023年の474万人をピークに3年連続で減り、2026年は343万人、2027年は小幅に持ち直した。"}, "why": {"zh": "考研降温与名校“本研倒挂”同时发生，说明学历竞争已从“要不要读”转向“读什么、值不值”；对347万考生而言，今天进考场只是第一道选择题。", "en": "Exam fever cooling and graduate-heavy elite campuses are happening at once, a sign that the debate over credentials has shifted from whether to study further to what to study and whether it pays. For today's 3.47 million candidates, walking into the exam room is only the first choice.", "es": "La fiebre por los exámenes se enfría mientras las élites universitarias se llenan de posgraduados: el debate sobre los títulos ya no es si estudiar más, sino qué estudiar y si compensa. Para los 3,47 millones de candidatos de hoy, entrar en el aula es solo la primera decisión.", "ja": "受験熱の落ち着きと名門校の「本研逆転」が同時に進む。学歴競争は「進学するか」から「何を学び、見合うか」へ移った。本日347万人の受験生にとって、会場に入ることは最初の選択にすぎない。"}}, "risk": {"zh": "风险提示：本简报仅作信息汇总，其中涉及的数据不构成任何投资建议。", "en": "Disclaimer: this briefing is a summary of information only; the data cited does not constitute investment advice.", "es": "Aviso: este boletín es solo un resumen informativo; los datos citados no constituyen asesoramiento de inversión.", "ja": "リスク提示：本ブリーフィングは情報の要約であり、記載のデータは投資助言を構成するものではありません。"}, "sections": [{"key": "intl", "num": "01", "color": "#1d4ed8", "deep": "#1e3fa8", "name": {"zh": "国际时事", "en": "World", "es": "Mundo", "ja": "国際時事"}, "items": [{"idx": "01", "tag": {"zh": "进展"}, "title": {"zh": "日本正式通过新版“安保三文件”：五年防卫费约66.3万亿日元，将研究引进核动力潜艇", "en": "Japan formally adopts new security trio: about 66.3 trillion yen for five years, nuclear submarine study launched", "es": "Japón aprueba formalmente sus tres documentos de seguridad: unos 66,3 billones de yenes en cinco años y estudio sobre submarinos nucleares", "ja": "日本が新「安保3文書」を正式決定　5年間の防衛費約66.3兆円、原子力潜水艦の導入研究へ"}, "body": {"zh": "12月18日，日本政府召开内阁会议，正式通过新版《国家安全保障战略》《国家防卫战略》和《防卫力量整备计划》。文件提出，2027至2031财年防卫预算总额约66.3万亿日元，较现行计划增加50%以上，到2031财年防卫相关经费约占GDP的3%；重点发展无人装备、可垂直发射远程导弹的新型潜艇、远程打击和持续作战能力，并将研究是否引进核动力潜艇，力争2027财年内得出结论，同时保留“坚持无核三原则”表述。中国外交部发言人表示，日方以“安保”为幌子扩军备武，严重背离“专守防卫”原则，在台湾问题上粗暴干涉中国内政，中方强烈不满、坚决反对，已向日方提出严正交涉。新华社报道指出，日本学者和和平团体批评此举掏空和平宪法、加重民众负担。", "en": "On December 18, Japan's cabinet formally adopted the revised National Security Strategy, National Defense Strategy and Defense Buildup Program. The documents set total defense spending for the five fiscal years from 2027 to 2031 at about 66.3 trillion yen, more than 50 percent above the current plan, with defense-related spending reaching about 3 percent of GDP by fiscal 2031. They prioritize drones, new submarines able to launch long-range missiles vertically, long-range strike and sustained combat capability, and call for studying whether to introduce nuclear-powered submarines with a conclusion sought within fiscal 2027, while retaining the three non-nuclear principles. A Chinese Foreign Ministry spokesperson said Japan is using security as a pretext for military buildup, seriously departing from its exclusively defense-oriented policy and grossly interfering in China's internal affairs on Taiwan, and that China has lodged a solemn representation. Xinhua reported that Japanese scholars and peace groups criticized the move for hollowing out the pacifist constitution and burdening households.", "es": "El 18 de diciembre, el Gobierno de Japón aprobó en Consejo de Ministros la nueva Estrategia de Seguridad Nacional, la Estrategia de Defensa Nacional y el Programa de Consolidación de la Defensa. Los documentos fijan el gasto total de defensa para los cinco ejercicios fiscales de 2027 a 2031 en unos 66,3 billones de yenes, más de un 50 % por encima del plan vigente, y sitúan el gasto relacionado con la defensa en torno al 3 % del PIB en el ejercicio 2031. Dan prioridad a drones, nuevos submarinos capaces de lanzar misiles de largo alcance en vertical, el ataque de largo alcance y la capacidad de combate sostenido, y plantean estudiar la introducción de submarinos de propulsión nuclear con una conclusión antes de que termine el ejercicio 2027, manteniendo los tres principios no nucleares. Un portavoz del Ministerio de Asuntos Exteriores chino afirmó que Japón usa la seguridad como pretexto para un rearme que se aleja gravemente de la política de defensa exclusiva e interfiere burdamente en los asuntos internos de China en la cuestión de Taiwán, y que China ha presentado una protesta solemne. Xinhua informó de que académicos y grupos pacifistas japoneses criticaron la medida por vaciar la Constitución pacifista y aumentar la carga de los hogares.", "ja": "12月18日、日本政府は閣議で新たな「国家安全保障戦略」「国家防衛戦略」「防衛力整備計画」を正式に決定した。2027年度から2031年度までの5年間の防衛費総額を約66.3兆円とし、現行計画より50%以上増やす。防衛関連経費は2031年度にGDP比約3%に達する見通しだ。無人装備、長距離ミサイルを垂直発射できる新型潜水艦、長距離打撃力と継戦能力の強化を重点とし、原子力潜水艦の導入の是非について2027年度内に結論を出すよう研究する一方、「非核三原則の堅持」との表現は残した。中国外務省の報道官は、日本が「安保」を口実に軍備を拡張し、「専守防衛」の原則から著しく逸脱し、台湾問題で中国の内政に粗暴に干渉したとして、強い不満と断固たる反対を表明し、日本側に厳重な申し入れを行ったと述べた。新華社は、日本の学者や平和団体が平和憲法を空洞化させ国民の負担を増やすと批判したと報じた。"}, "why": {"zh": "从2022年“由守转攻”到此次再修订只隔四年，安保政策正从文件上的方针变成可部署的远程打击与产业动员能力。", "en": "Only four years after the 2022 pivot from defense to offense, Tokyo is turning doctrine into deployable long-range strike capability and industrial mobilization.", "es": "Solo cuatro años después del giro de 2022, Tokio convierte la doctrina en capacidad desplegable de ataque de largo alcance y movilización industrial.", "ja": "2022年の「専守防衛」からの転換からわずか4年。文書上の方針が、実際に運用できる長距離打撃力と産業動員へと変わりつつある。"}}, {"idx": "02", "title": {"zh": "日本北海道以东海域发生7.2级地震，最大震度5强，预计不会引发海啸灾害", "en": "Magnitude 7.2 quake strikes off eastern Hokkaido, Japan; top intensity 5-strong, no destructive tsunami expected", "es": "Un terremoto de magnitud 7,2 sacude el mar al este de Hokkaido, Japón, con intensidad máxima 5 fuerte y sin tsunami destructivo previsto", "ja": "北海道東方沖でM7.2の地震　最大震度5強、津波災害の恐れなし"}, "body": {"zh": "据日本气象厅消息，当地时间12月18日21时55分（北京时间20时55分）左右，日本北海道以东海域发生7.2级地震，震中位于北纬43.7度、东经147.0度，震源深度约40公里。北海道别海町观测到最大震度5强，根室市、清里町、滨中町等地为震度5弱，青森县、岩手县部分地区也有震感。日本气象厅表示，地震可能造成沿岸海面轻微波动，预计不会引发海啸灾害，并向北海道太平洋沿岸及青森、岩手、宫城等地发布海啸预报；日本核监管部门称青森县核电设施暂未发现异常。中国地震台网测定千岛群岛海域发生7.0级地震，自然资源部海啸预警中心判断不会对我国沿岸造成影响。", "en": "According to the Japan Meteorological Agency, a magnitude 7.2 earthquake struck off eastern Hokkaido at about 21:55 local time on December 18 (20:55 Beijing time). The epicenter was at 43.7 degrees north and 147.0 degrees east, at a depth of about 40 kilometers. Betsukai town in Hokkaido recorded a maximum seismic intensity of 5-strong, while Nemuro, Kiyosato and Hamanaka registered 5-weak, with shaking also felt in parts of Aomori and Iwate prefectures. The agency said coastal sea levels may fluctuate slightly but no destructive tsunami is expected, issuing tsunami forecasts for the Pacific coast of eastern and central Hokkaido as well as Aomori, Iwate and Miyagi. Japan's nuclear regulator reported no abnormalities at nuclear facilities in Aomori. China's earthquake network measured a magnitude 7.0 quake in the Kuril Islands area, and China's tsunami warning center said it would not affect China's coast.", "es": "Según la Agencia Meteorológica de Japón, un terremoto de magnitud 7,2 sacudió el mar al este de Hokkaido hacia las 21:55 hora local del 18 de diciembre (20:55 hora de Pekín). El epicentro se situó a 43,7 grados norte y 147,0 grados este, a unos 40 kilómetros de profundidad. La localidad de Betsukai registró una intensidad sísmica máxima de 5 fuerte, mientras Nemuro, Kiyosato y Hamanaka alcanzaron 5 débil, con temblores también en partes de Aomori e Iwate. La agencia indicó que el nivel del mar podría variar ligeramente, pero no se espera un tsunami destructivo, y emitió avisos para la costa pacífica de Hokkaido y para Aomori, Iwate y Miyagi. El regulador nuclear japonés no detectó anomalías en las instalaciones nucleares de Aomori. La red sísmica china midió un temblor de magnitud 7,0 en las islas Kuriles, y el centro chino de alertas de tsunami descartó impactos en la costa china.", "ja": "気象庁によると、現地時間12月18日21時55分ごろ（北京時間20時55分ごろ）、北海道東方沖でマグニチュード7.2の地震が発生した。震源は北緯43.7度、東経147.0度、深さ約40キロ。北海道別海町で最大震度5強、根室市、清里町、浜中町などで震度5弱を観測し、青森県や岩手県の一部でも揺れがあった。気象庁は沿岸の海面がわずかに変動する可能性があるものの、津波災害の恐れはないとし、北海道太平洋沿岸東部・中部や青森、岩手、宮城などに津波予報を出した。日本の原子力規制部門は青森県の原子力施設に異常は確認されていないとしている。中国地震台網は千島列島海域でマグニチュード7.0の地震を観測し、中国の津波予警センターは中国沿岸への影響はないと判断した。"}, "why": {"zh": "环太平洋地震带的一次深夜强震：震级、震度和海啸预期是三件事，读懂它们的区别，才知道该不该紧张。", "en": "A late-night strong quake on the Pacific Rim: magnitude, shaking intensity and tsunami risk are three different things, and telling them apart is the real takeaway.", "es": "Un fuerte sismo nocturno en el Cinturón de Fuego: magnitud, intensidad y riesgo de tsunami son tres cosas distintas, y distinguirlas es la clave.", "ja": "環太平洋地震帯での深夜の強い揺れ。マグニチュード、震度、津波の見通しは別物で、その違いを読み解くことが備えの第一歩になる。"}}, {"idx": "03", "title": {"zh": "一名中国公民在智利首都遭持枪抢劫身亡，中国驻智利使馆启动领事保护应急机制", "en": "Chinese citizen killed in armed robbery in Santiago; Chinese Embassy in Chile activates consular emergency mechanism", "es": "Un ciudadano chino muere en un robo armado en Santiago; la Embajada de China en Chile activa el mecanismo de emergencia consular", "ja": "チリ首都で中国公民が銃器強盗に殺害　在チリ中国大使館が領事保護緊急機制を始動"}, "body": {"zh": "中国驻智利大使馆12月17日证实，一名中国公民当天在智利首都圣地亚哥遭持枪抢劫后身亡。据智利媒体引述警方初步信息，17日9时30分许，受害人正与同伴乘车前往银行存款，被一辆黑色汽车和两辆摩托车拦停，车上现金被抢，受害人胸部中枪死亡，凶手逃离。中国驻智利大使馆已第一时间启动领事保护应急机制，向智方提出交涉，要求加大侦查力度、尽快将凶手缉拿归案，切实保护在智中国公民生命财产安全，并已联系受害者家属，按规定协助开展善后工作。", "en": "China's Embassy in Chile confirmed on December 17 that a Chinese citizen had been killed in an armed robbery in Santiago that day. Citing preliminary police information, Chilean media reported that at around 9:30 a.m. on December 17 the victim was traveling with a companion by car to deposit cash at a bank when a black car and two motorcycles blocked them. The cash was taken and the victim died after being shot in the chest; the attackers fled. The embassy immediately activated its consular protection emergency mechanism, lodged representations with the Chilean side demanding greater investigative efforts, the swift capture of the perpetrators and effective protection of the lives and property of Chinese citizens in Chile, and contacted the victim's family to assist with follow-up arrangements.", "es": "La Embajada de China en Chile confirmó el 17 de diciembre que un ciudadano chino murió ese día tras un robo armado en Santiago. Según medios chilenos que citan información preliminar de la policía, hacia las 9:30 del 17 de diciembre la víctima viajaba con un acompañante en coche hacia un banco para depositar efectivo cuando un automóvil negro y dos motocicletas les cerraron el paso. Se llevaron el dinero y la víctima falleció tras recibir un disparo en el pecho; los atacantes huyeron. La embajada activó de inmediato su mecanismo de emergencia de protección consular, presentó gestiones ante las autoridades chilenas para exigir más esfuerzos de investigación, la pronta captura de los responsables y la protección efectiva de la vida y los bienes de los ciudadanos chinos en Chile, y contactó a la familia para coordinar los trámites posteriores.", "ja": "在チリ中国大使館は12月17日、中国公民1人が同日、首都サンティアゴで銃器強盗に遭って死亡したことを確認した。チリメディアが伝えた警察の初期情報によると、17日午前9時30分ごろ、被害者は同行者と車で銀行へ現金を預けに行く途中、黒い車1台とオートバイ2台に進路を塞がれた。車内の現金を奪われ、被害者は胸部を撃たれて死亡し、犯人は逃走した。大使館は直ちに領事保護緊急機制を発動し、チリ側に捜査の強化と犯人の早期逮捕、在チリ中国公民の生命・財産の保護を求めるとともに、遺族に連絡して所要の支援を行っている。"}, "why": {"zh": "年终岁末海外治安风险抬头，这起案件也提醒在海外工作生活的同胞：现金存取路线、同行安排与领保渠道都值得提前想一遍。", "en": "With year-end risks rising abroad, the case is a reminder for Chinese nationals overseas to think ahead about cash-deposit routes, traveling with company and how to reach consular protection.", "es": "Con el aumento de riesgos a fin de año, el caso recuerda a los ciudadanos chinos en el exterior la importancia de prever rutas para depositar efectivo, viajar acompañados y conocer los canales de protección consular.", "ja": "年末にかけて海外の治安リスクが高まるなか、現金の入出金経路や同行者の有無、領事保護の連絡先を日ごろから確認しておく重要性を改めて示した。"}}, {"idx": "04", "title": {"zh": "美国国会两院推翻特朗普否决，《爱泼斯坦文件透明法案》正式生效", "en": "US Congress overrides Trump veto; Epstein Files Transparency Act becomes law", "es": "El Congreso de EE. UU. anula el veto de Trump y entra en vigor la Ley de Transparencia de los Archivos Epstein", "ja": "米議会がトランプ大統領の拒否権を覆す　「エプスタイン文書透明化法」が成立"}, "body": {"zh": "当地时间12月17日，美国国会众议院以415票赞成、5票反对，参议院以98票赞成、1票反对，先后推翻总统特朗普对《爱泼斯坦文件透明法案》的否决，法案无需总统签署即正式生效。该法案要求美国司法部公开更多与已故富商杰弗里·爱泼斯坦案相关的文件。特朗普此前于16日行使否决权，在国会推翻否决后回应称“并不令人意外”。", "en": "On December 17 local time, the US House of Representatives voted 415 to 5 and the Senate 98 to 1 to override President Donald Trump's veto of the Epstein Files Transparency Act, allowing it to become law without his signature. The bill requires the Justice Department to release more documents related to the case of the late financier Jeffrey Epstein. Trump had exercised his veto on December 16 and said afterwards that Congress overriding it was not surprising.", "es": "El 17 de diciembre, hora local, la Cámara de Representantes de EE. UU. votó 415 a 5 y el Senado 98 a 1 para anular el veto del presidente Donald Trump a la Ley de Transparencia de los Archivos Epstein, que entró en vigor sin su firma. La norma exige al Departamento de Justicia publicar más documentos relacionados con el caso del fallecido financiero Jeffrey Epstein. Trump había ejercido su veto el 16 de diciembre y, tras la anulación, declaró que no le resultaba sorprendente.", "ja": "現地時間12月17日、米下院は415対5、上院は98対1で、トランプ大統領が「エプスタイン文書透明化法」に行使した拒否権を相次いで覆した。これにより法案は大統領の署名なしで成立した。法案は司法省に対し、故ジェフリー・エプスタイン氏の事件に関するより多くの文書の公開を求める。トランプ氏は16日に拒否権を行使しており、議会の覆しに対し「驚きではない」と述べた。"}, "why": {"zh": "两院均以压倒性票数倒戈，显示爱泼斯坦案在美国选举政治中的分量；法案生效后，文件公开的范围与节奏将成为新的观察点。", "en": "Overwhelming bipartisan votes show how much weight the Epstein case carries in US electoral politics; how far and how fast the documents are released is the next test.", "es": "Una votación bipartidista abrumadora demuestra el peso del caso Epstein en la política electoral estadounidense; ahora la incógnita es hasta dónde y con qué ritmo se publicarán los documentos.", "ja": "超党派の圧倒的多数で拒否権が覆されたことは、エプスタイン事件が米国の選挙政治で持つ重みを示す。今後は文書公開の範囲とペースが焦点となる。"}}, {"idx": "05", "title": {"zh": "古巴外长表示愿通过对话解决古美分歧；美媒称五角大楼正筹划对古军事行动", "en": "Cuba's foreign minister offers dialogue with Washington; US media report Pentagon planning military action against Cuba", "es": "El canciller cubano ofrece diálogo a EE. UU.; medios estadounidenses afirman que el Pentágono planea una acción militar contra Cuba", "ja": "キューバ外相が対話による米国との分歧解決に意欲　米メディアは国防総省の軍事行動計画を報道"}, "body": {"zh": "当地时间12月18日，古巴外长罗德里格斯在社交媒体上表示，古巴愿意通过严肃、负责、相互尊重的对话解决古美之间的双边分歧。他强调，古巴不干涉美国内政，也不接受美国干预古巴内政；军事侵略的可能性、战争与经济扼杀政策、能源围困以及所谓泄密和心理战，都不能取代真正有助于解决问题根源的对话。他重申古巴有权成为独立国家，享有充分的主权与自决权，古巴不是美国的威胁。此前据美媒12月17日报道，美国国防部正在筹划可能对古巴采取的军事行动，目标和时间尚不清楚，报道称行动倾向于使用特种作战部队。", "en": "On December 18 local time, Cuban Foreign Minister Rodríguez said on social media that Cuba is willing to resolve bilateral differences with the United States through serious, responsible and mutually respectful dialogue. He stressed that Cuba does not interfere in US domestic affairs and will not accept US interference in Cuba's, and that the possibility of military aggression, war and economic strangulation policies, an energy blockade and so-called leaks and psychological warfare cannot replace dialogue that addresses root causes. He reiterated that Cuba has the right to be an independent country with full sovereignty and self-determination, and that Cuba is not a threat to the United States. Earlier, US media reported on December 17 that the Pentagon is drawing up possible military action against Cuba, with targets and timing unclear, leaning toward the use of special operations forces.", "es": "El 18 de diciembre, hora local, el ministro de Exteriores de Cuba, Rodríguez, afirmó en redes sociales que Cuba está dispuesta a resolver sus diferencias bilaterales con Estados Unidos mediante un diálogo serio, responsable y respetuoso. Subrayó que Cuba no interfiere en los asuntos internos estadounidenses ni aceptará injerencias de EE. UU. en los suyos, y que la posibilidad de agresión militar, las políticas de guerra y estrangulamiento económico, el cerco energético o supuestas filtraciones y guerra psicológica no pueden sustituir a un diálogo que ataque las causas profundas. Reiteró que Cuba tiene derecho a ser un país independiente con plena soberanía y autodeterminación, y que no es una amenaza para Estados Unidos. Previamente, medios estadounidenses informaron el 17 de diciembre de que el Pentágono estaría planeando una posible acción militar contra Cuba, con objetivos y fechas aún inciertos y con inclinación por fuerzas de operaciones especiales.", "ja": "現地時間12月18日、キューバのロドリゲス外相はSNSで、キューバは真剣で責任ある相互尊重の対話を通じて米国との二国間の分歧を解決する用意があると表明した。同外相は、キューバは米国の内政に干渉せず、米国によるキューバ内政への干渉も受け入れないと強調。軍事的侵略の可能性や戦争・経済扼殺政策、エネルギー封鎖、いわゆる漏洩や心理戦は、問題の根源に向き合う対話に代わるものではないと述べた。キューバは独立国として完全な主権と自決権を持つ権利があり、米国にとって脅威ではないと重ねて強調した。これに先立ち米メディアは12月17日、米国防総省がキューバへの軍事行動を検討しており、目標と時期は不明ながら特殊作戦部隊の使用が有力だと報じた。"}, "why": {"zh": "一边释放对话信号、一边被曝筹划军事行动，加勒比局势正处在外交与军事两条线的拉扯之中。", "en": "A dialogue offer on one track and reported military planning on another: the Caribbean is being pulled between diplomacy and force.", "es": "Una oferta de diálogo por un lado y planes militares filtrados por otro: el Caribe queda atrapado entre la diplomacia y la fuerza.", "ja": "対話の呼びかけと軍事行動の計画報道が同時に進む。カリブ海情勢は外交と軍事のはざまで揺れている。"}}]}, {"key": "dom", "num": "02", "color": "#cf2f1e", "deep": "#a82417", "name": {"zh": "国内要闻", "en": "China", "es": "China", "ja": "国内要聞"}, "items": [{"idx": "01", "title": {"zh": "中央农村工作会议在京召开，习近平对做好“三农”工作作出重要指示", "en": "Central Rural Work Conference held in Beijing; Xi Jinping gives key instructions on agriculture, rural areas and farmers", "es": "Conferencia Central de Trabajo Rural en Pekín; Xi Jinping dicta instrucciones clave sobre agricultura, campo y campesinos", "ja": "中央農村工作会議が北京で開催　習近平氏が「三農」工作に重要指示"}, "body": {"zh": "中央农村工作会议12月17日至18日在北京召开。中共中央总书记、国家主席、中央军委主席习近平对做好2027年“三农”工作作出重要指示，强调持续筑牢农业农村发展基础、扎实推进乡村全面振兴：抓好粮食等重要农产品稳产保供，保证高标准农田建设质量，增强农业防灾减灾救灾能力；持续巩固拓展脱贫攻坚成果，提高常态化帮扶质效，落实强农惠农富农政策，多渠道促进农民稳定增收；推进宜居宜业和美乡村建设，涵养文明乡风，建好建强农村基层党组织。中共中央政治局常委、国务院总理李强出席会议并讲话。会议讨论了《中共中央、国务院关于持续筑牢农业农村发展基础扎实推进乡村全面振兴的意见（讨论稿）》。", "en": "The Central Rural Work Conference was held in Beijing on December 17 and 18. Xi Jinping, general secretary of the Communist Party of China Central Committee, state president and chairman of the Central Military Commission, issued important instructions on work concerning agriculture, rural areas and farmers for 2027, stressing that the foundation of agricultural and rural development must be consolidated and all-around rural revitalization steadily advanced. He called for ensuring stable production and supply of grain and other key agricultural products, guaranteeing the quality of high-standard farmland and strengthening disaster prevention, mitigation and relief capacity; consolidating poverty-alleviation gains, improving regular assistance, implementing pro-farmer policies and raising rural incomes through multiple channels; and building livable, business-friendly and harmonious villages with strong grassroots Party organizations. Premier Li Qiang attended and addressed the meeting, which discussed a draft CPC Central Committee and State Council document on these tasks.", "es": "La Conferencia Central de Trabajo Rural se celebró en Pekín los días 17 y 18 de diciembre. Xi Jinping, secretario general del Comité Central del Partido Comunista de China, presidente de la República y presidente de la Comisión Militar Central, emitió instrucciones importantes sobre el trabajo relativo a la agricultura, las zonas rurales y los agricultores para 2027, en las que subrayó la necesidad de consolidar la base del desarrollo agrícola y rural y de impulsar de forma sostenida la revitalización rural integral. Pidió garantizar la producción y el suministro estables de cereales y otros productos agrícolas clave, asegurar la calidad de las tierras de cultivo de alto nivel y reforzar la capacidad de prevención, mitigación y socorro ante desastres; consolidar los logros en el alivio de la pobreza, mejorar la asistencia regular y aplicar políticas favorables al campo para elevar los ingresos por múltiples vías; y construir aldeas habitables, prósperas y armoniosas con organizaciones de base sólidas. El primer ministro Li Qiang asistió y pronunció un discurso; la conferencia debatió un documento de trabajo del Comité Central del Partido y del Consejo de Estado sobre estas tareas.", "ja": "中央農村工作会議が12月17日から18日にかけて北京で開かれた。中国共産党中央委員会総書記、国家主席、中央軍事委員会主席の習近平氏は2027年の「三農」工作について重要な指示を出し、農業・農村の発展基盤を持続的に固め、農村の全面的な振興を着実に進めるよう強調した。食糧など重要農産物の安定生産・供給の確保、高基準農地の建設品質の保証、農業の防災・減災・救災能力の強化を求め、貧困脱却の成果の巩固・拡大、常態化した支援の質的向上、強農・恵農・富農政策の実施による農民所得の多角的な安定増加、住みやすく働きやすい和美な農村の建設と文明的な郷風の涵養、農村の基层党组织の強化を打ち出した。李強国務院総理が出席して講話し、会議では「農業農村の発展基盤を固め農村の全面的振興を着実に進めることに関する意見（討論稿）」が討議された。"}, "why": {"zh": "从“稳住”“夯实”到“筑牢”，措辞变化对应的是粮食安全、防灾减灾与农民增收三条底线。", "en": "From stabilizing and shoring up to building solid foundations, the change in wording maps onto three bottom lines: food security, disaster resilience and rural incomes.", "es": "De estabilizar y afianzar a construir bases sólidas: el cambio de lenguaje apunta a tres líneas rojas, seguridad alimentaria, resiliencia ante desastres e ingresos rurales.", "ja": "「安定」「強化」から「強固に築く」へという表現の変化は、食糧安全保障、防災・減災、農民の所得増という三つの土台に対応している。"}}, {"idx": "02", "tag": {"zh": "进展"}, "title": {"zh": "暴雪橙色预警持续：19日为最强降雪时段，交通运输部启动一级防御响应", "en": "Blizzard orange alert stays in force: December 19 is the peak snow period; Transport Ministry activates Level I defense response", "es": "Sigue la alerta naranja por nevadas: el 19 de diciembre es el pico; Transportes activa la respuesta de defensa de nivel I", "ja": "暴雪橙色警報続く　19日が降雪のピーク、交通運輸部が一級防御対応を開始"}, "body": {"zh": "中央气象台12月18日18时继续发布暴雪橙色预警和低温黄色预警：18日20时至19日20时，安徽中南部、湖北中东部和南部、湖南北部、江西西北部、浙江西部、贵州东北部、重庆东部等地部分地区有大到暴雪，其中安徽南部、湖北东南部、湖南北部、江西西北部等地部分地区有大暴雪。交通运输部已启动低温雨雪冰冻一级防御响应；国家防灾减灾救灾委员会办公室等多部门向安徽、湖北、湖南增加调拨防寒服、棉被等5万件中央救灾物资。中央气象台预计，19日20时至20日20时，安徽、江苏、浙江、江西、福建、湖南等地部分地区有中到大雪或雨夹雪，湖南、广东等地部分地区有冻雨。", "en": "The National Meteorological Center kept its orange blizzard alert and yellow low-temperature alert in force at 18:00 on December 18. From 20:00 on December 18 to 20:00 on December 19, heavy to blizzard conditions are forecast for parts of central and southern Anhui, central, eastern and southern Hubei, northern Hunan, northwestern Jiangxi, western Zhejiang, northeastern Guizhou and eastern Chongqing, with severe blizzards in parts of southern Anhui, southeastern Hubei, northern Hunan and northwestern Jiangxi. The Ministry of Transport has activated a Level I defense response for low-temperature rain, snow and freezing conditions, and the National Disaster Prevention, Reduction and Relief Committee Office and other departments have allocated an additional 50,000 pieces of central relief supplies, including winter clothing and quilts, to Anhui, Hubei and Hunan. For the period from 20:00 on December 19 to 20:00 on December 20, moderate to heavy snow or sleet is expected in parts of Anhui, Jiangsu, Zhejiang, Jiangxi, Fujian and Hunan, with freezing rain in parts of Hunan and Guangdong.", "es": "El Centro Meteorológico Nacional mantuvo a las 18:00 del 18 de diciembre la alerta naranja por ventisca y la alerta amarilla por bajas temperaturas. Entre las 20:00 del 18 y las 20:00 del 19 de diciembre se prevén nevadas fuertes o ventiscas en zonas del centro y sur de Anhui, centro, este y sur de Hubei, norte de Hunan, noroeste de Jiangxi, oeste de Zhejiang, noreste de Guizhou y este de Chongqing, con ventiscas severas en partes del sur de Anhui, sureste de Hubei, norte de Hunan y noroeste de Jiangxi. El Ministerio de Transportes activó una respuesta de defensa de nivel I por bajas temperaturas, lluvia, nieve y hielo, y la Oficina del Comité Nacional de Prevención, Reducción y Socorro de Desastres y otros departamentos enviaron 50.000 piezas adicionales de suministros centrales de socorro, como ropa de invierno y mantas, a Anhui, Hubei y Hunan. Entre las 20:00 del 19 y las 20:00 del 20 de diciembre se esperan nevadas moderadas a fuertes o aguanieve en partes de Anhui, Jiangsu, Zhejiang, Jiangxi, Fujian y Hunan, y lluvia helada en zonas de Hunan y Guangdong.", "ja": "中央気象台は12月18日18時、暴雪橙色警報と低温黄色警報の継続を発表した。18日20時から19日20時まで、安徽省中南部、湖北省中東部・南部、湖南省北部、江西省北西部、浙江省西部、貴州省北東部、重慶市東部などの一部で大雪から暴雪、安徽省南部、湖北省南東部、湖南省北部、江西省北西部などの一部では特に激しい暴雪が予想される。交通運輸部は低温・雨雪・凍結に対する一級防御対応を開始し、国家防災減災救災委員会弁公室などは安徽省、湖北省、湖南省に防寒着や綿布団など中央救災物資5万点を追加配分した。19日20時から20日20時にかけては、安徽省、江蘇省、浙江省、江西省、福建省、湖南省などの一部で中雪から大雪またはみぞれ、湖南省や広東省の一部で凍雨が予想されている。"}, "why": {"zh": "最强降雪正撞上周末出行与全国研考，交通、电力、农业设施和考生出行同时承压，防御响应已从预警升级为一级。", "en": "The heaviest snow is hitting a weekend and the national postgraduate exam at once, straining transport, power, farm facilities and candidates' travel; the response has been raised to Level I.", "es": "La nevada más intensa coincide con el fin de semana y con el examen nacional de posgrado, lo que presiona transporte, electricidad, instalaciones agrícolas y el desplazamiento de los candidatos; la respuesta se elevó al nivel I.", "ja": "最も強い降雪が週末の移動と全国大学院入試に重なり、交通、電力、農業施設、受験生の移動が同時に圧迫される。防御対応は警報段階から一級に引き上げられた。"}}, {"idx": "03", "title": {"zh": "我国成功发射遥感五十号05星，长征系列运载火箭完成第687次飞行", "en": "China launches Yaogan-50 05 satellite; Long March rockets complete 687th flight", "es": "China lanza el satélite Yaogan-50 05; los cohetes Larga Marcha completan su vuelo 687", "ja": "中国が遥感50号05星を打ち上げ　長征シリーズロケット687回目の飛行"}, "body": {"zh": "北京时间12月19日1时12分，我国在太原卫星发射中心使用长征六号改运载火箭，成功将遥感五十号05星发射升空，卫星顺利进入预定轨道，发射任务取得圆满成功。该卫星主要用于国土普查、农作物估产和防灾减灾等领域。此次任务是长征系列运载火箭的第687次飞行。", "en": "At 01:12 Beijing time on December 19, China successfully launched the Yaogan-50 05 satellite from the Taiyuan Satellite Launch Center using a Long March 6A carrier rocket. The satellite entered its planned orbit and the mission was a complete success. It is mainly intended for land surveys, crop yield estimation and disaster prevention and mitigation. The launch was the 687th flight of the Long March carrier rocket family.", "es": "A la 01:12, hora de Pekín, del 19 de diciembre, China lanzó con éxito el satélite Yaogan-50 05 desde el Centro de Lanzamiento de Satélites de Taiyuan mediante un cohete Larga Marcha 6A. El satélite entró en la órbita prevista y la misión fue un éxito total. Se destinará principalmente a prospecciones territoriales, estimación de cosechas y prevención y mitigación de desastres. Fue el vuelo número 687 de la familia de cohetes Larga Marcha.", "ja": "北京時間12月19日1時12分、中国は太原衛星発射センターから長征6号改搭載ロケットで遥感50号05星を打ち上げ、衛星は予定の軌道に投入され、任務は成功した。同衛星は国土調査、農作物の収量推定、防災・減災などに用いられる。今回の打ち上げは長征シリーズロケットの687回目の飛行となった。"}, "why": {"zh": "深夜窗口的常规发射，看点在于遥感卫星正持续补网，服务国土、农业与应急监测。", "en": "A routine late-night launch, but it shows remote-sensing satellites steadily filling out a network for land, agriculture and emergency monitoring.", "es": "Un lanzamiento nocturno rutinario que, sin embargo, muestra cómo los satélites de teledetección completan de forma constante una red para el territorio, la agricultura y la respuesta a emergencias.", "ja": "深夜の定例的な打ち上げだが、国土・農業・緊急監視のためのリモートセンシング衛星網が着実に整備されていることを示す。"}}, {"idx": "04", "title": {"zh": "九部门发布人形机器人产业标准体系建设指南（2026版），目标2028年建成", "en": "Nine ministries issue 2026 guide for humanoid robot standards, aiming to complete the system by 2028", "es": "Nueve ministerios publican la guía 2026 de estándares para robots humanoides, con meta de completar el sistema en 2028", "ja": "9部門がヒューマノイドロボット産業標準体系ガイド（2026年版）を発表　2028年完成目標"}, "body": {"zh": "工业和信息化部等九部门12月18日对外发布《国家人形机器人产业标准体系建设指南（2026版）》。指南提出，到2028年建成系统科学、协调配套的人形机器人产业标准体系，围绕基础共性、关键技术、整机与部件、应用与安全等方向加快标准研制，推动产业规范化、规模化发展。新华社报道称，此前多地已出台人形机器人支持政策，标准缺失被视为产品量产落地的主要瓶颈之一。", "en": "Nine departments led by the Ministry of Industry and Information Technology released the 2026 edition of the national guide for building a standards system for the humanoid robot industry on December 18. The guide sets the goal of completing a systematic, well-coordinated standards system for humanoid robots by 2028, accelerating work on basic and common standards, key technologies, complete machines and components, and applications and safety to promote standardized, large-scale development. Xinhua reported that several regions had already introduced support policies for humanoid robots, and that the lack of standards had been seen as a major bottleneck for mass production.", "es": "Nueve departamentos encabezados por el Ministerio de Industria y Tecnología de la Información publicaron el 18 de diciembre la guía nacional 2026 para construir un sistema de estándares de la industria de robots humanoides. La guía fija como meta completar en 2028 un sistema de estándares científico y coordinado, acelerando la elaboración de normas sobre aspectos básicos comunes, tecnologías clave, máquinas completas y componentes, y aplicaciones y seguridad, para impulsar un desarrollo estandarizado y a gran escala. Xinhua señaló que varias regiones ya habían lanzado políticas de apoyo y que la falta de estándares se consideraba uno de los principales cuellos de botella para la producción en serie.", "ja": "工業・情報化部など9部門は12月18日、ヒューマノイドロボット産業の標準体系整備に関する国家ガイド（2026年版）を公表した。2028年までに体系的で整合のとれた産業標準体系を完成させ、基礎共通、重要技術、本体と部品、応用と安全などの分野で標準策定を加速し、産業の規範化と大規模化を促す。新華社は、これまでに複数の地域がヒューマノイドロボット支援策を打ち出しており、標準の欠如が量産実用化の主要なボトルネックの一つと見られてきたと報じた。"}, "why": {"zh": "人形机器人正从“样机竞赛”走向量产，谁定标准谁定接口；2028年的时间表给产业链划出了明确窗口。", "en": "Humanoid robots are moving from prototype races to mass production, and whoever writes the standards defines the interfaces; the 2028 deadline gives the supply chain a clear window.", "es": "Los robots humanoides pasan de la carrera de prototipos a la producción en serie, y quien redacta los estándares define las interfaces; el plazo de 2028 da a la cadena de suministro una ventana clara.", "ja": "ヒューマノイドロボットは試作機競争から量産へと移りつつあり、標準を決める者がインターフェースを決める。2028年という期限は産業チェーンに明確なタイムウィンドウを示した。"}}, {"idx": "05", "tag": {"zh": "进展"}, "title": {"zh": "会宁地震：谢家岔村首批受灾群众入住活动板房", "en": "Huining quake: first group of affected residents move into prefabricated housing in Xiejiacha village", "es": "Terremoto de Huining: primeros damnificados se mudan a viviendas prefabricadas en la aldea de Xiejiacha", "ja": "会寧地震　謝家岔村で被災者第一陣がプレハブ仮設住宅に入居"}, "body": {"zh": "12月15日，甘肃会宁发生5.8级地震，已致62人遇难（甘肃60人、宁夏2人），震区搜救基本结束。据中央广播电视总台12月19日报道，在气温一度低至零下11℃的震区，谢家岔村首批受灾群众已入住活动板房。目前，受灾群众安置、房屋安全鉴定和灾后恢复重建工作仍在推进。", "en": "A magnitude 5.8 earthquake struck Huining, Gansu on December 15, killing 62 people (60 in Gansu and 2 in Ningxia); search and rescue in the epicenter area have largely concluded. According to China Media Group reports on December 19, the first group of affected residents in Xiejiacha village have moved into prefabricated housing, in an area where temperatures fell to minus 11 degrees Celsius. Resettlement, building safety assessments and post-disaster reconstruction are continuing.", "es": "El 15 de diciembre un terremoto de magnitud 5,8 sacudió Huining, en Gansu, con 62 muertos (60 en Gansu y 2 en Ningxia); las tareas de búsqueda y rescate en la zona epicentral prácticamente han concluido. Según informes de China Media Group del 19 de diciembre, los primeros damnificados de la aldea de Xiejiacha ya se han mudado a viviendas prefabricadas, en una zona donde la temperatura llegó a bajar a menos 11 grados centígrados. El realojamiento, la evaluación de la seguridad de los edificios y la reconstrucción continúan.", "ja": "12月15日、甘粛省会寧市でマグニチュード5.8の地震が発生し、62人が死亡した（甘粛省60人、寧夏回族自治区2人）。震源周辺の捜索救助はほぼ終了している。中国中央広播電視総台の12月19日の報道によると、気温が一時マイナス11度まで下がった被災地で、謝家岔村の被災者第一陣がプレハブ仮設住宅に入居した。現在も被災者の安置、住宅の安全鑑定、災害後の復旧・復興が進められている。"}, "why": {"zh": "零下十多度的震后第一周，从帐篷到板房是关键一步；后续安置、房屋鉴定与重建资金落地仍需持续关注。", "en": "In the first freezing week after the quake, moving from tents to prefabricated housing is a crucial step; resettlement, building assessments and reconstruction funding still need close attention.", "es": "En la primera semana de heladas tras el sismo, pasar de las tiendas de campaña a las viviendas prefabricadas es un paso clave; el realojamiento, la evaluación de edificios y los fondos de reconstrucción siguen requiriendo seguimiento.", "ja": "氷点下10度を超える震災直後の一週間で、テントから仮設住宅への移行は重要な一歩だ。今後の安置、住宅鑑定、復興資金の執行には引き続き注目が必要となる。"}}]}, {"key": "fin", "num": "03", "color": "#b45309", "deep": "#8a3f07", "name": {"zh": "金融要闻", "en": "Finance", "es": "Finanzas", "ja": "金融要聞"}, "items": [{"idx": "01", "tag": {"zh": "进展"}, "title": {"zh": "A股缩量整固：沪指涨0.10%报3619.74点，海南自贸区板块批量涨停", "en": "A-shares consolidate on lighter turnover: Shanghai Composite up 0.10% at 3,619.74 as Hainan free-trade stocks surge", "es": "La bolsa china consolida con menos volumen: el Shanghai Composite sube un 0,10 % hasta 3.619,74 puntos y las acciones de Hainan se disparan", "ja": "A株は縮小商いで調整　上海総合指数0.10%高の3619.74、海南自由貿易区関連がそろってストップ高"}, "body": {"zh": "12月18日，A股高开低走、主要指数分化。截至收盘，上证指数涨0.10%报3619.74点，深证成指跌0.84%报10722.55点，创业板指跌1.19%报2338.39点，科创综指跌0.34%。沪深两市成交额约13466亿元，较上一交易日缩量约48亿元，个股跌多涨少。受海南自贸港全岛封关运作一周年带动，海南自贸区板块领涨，康芝药业20%涨停，凯撒旅业、海峡股份、海南发展、海汽集团等多股涨停，旅游及酒店、免税店、机场航运等板块走强；AI硬件、CPO、元件、人形机器人等前期热门方向回落。", "en": "Chinese stocks opened higher and drifted lower on December 18, with major indexes diverging. The Shanghai Composite rose 0.10 percent to 3,619.74, the Shenzhen Component fell 0.84 percent to 10,722.55, the ChiNext Index dropped 1.19 percent to 2,338.39 and the STAR Composite slipped 0.34 percent. Turnover in Shanghai and Shenzhen totaled about 1.3466 trillion yuan, roughly 4.8 billion yuan less than the previous session, with more decliners than gainers. Shares tied to the Hainan free trade port led gains a year after the island's customs closure began: Kangzhi Pharmaceutical hit the 20 percent daily limit, while Caissa Touristic, Haixia Shipping, Hainan Development and Haiqi Group also surged to their limits, lifting travel, hotels, duty-free retail and airports. Crowded AI hardware, CPO, components and humanoid robot names pulled back.", "es": "La bolsa china abrió al alza y se fue debilitando el 18 de diciembre, con los principales índices divergentes. El Shanghai Composite subió un 0,10 % hasta 3.619,74 puntos, el Shenzhen Component cayó un 0,84 % hasta 10.722,55, el ChiNext retrocedió un 1,19 % hasta 2.338,39 y el STAR Composite bajó un 0,34 %. El volumen de negociación en Shanghái y Shenzhen fue de unos 1,3466 billones de yuanes, unos 4.800 millones menos que la sesión anterior, con más bajistas que alcistas. Las acciones vinculadas al puerto franco de Hainan lideraron las subidas al cumplirse un año del cierre aduanero de la isla: Kangzhi Pharmaceutical subió el 20 % y tocó su límite diario, mientras Caissa Touristic, Haixia Shipping, Hainan Development y Haiqi Group también alcanzaron el límite, impulsando viajes, hoteles, ventas libres de impuestos y aeropuertos. Los sectores de hardware de IA, CPO, componentes y robots humanoides retrocedieron.", "ja": "12月18日の中国株式市場は高く始まった後に値を下げ、主要指数はまちまちとなった。上海総合指数は0.10%高の3619.74、深セン成分指数は0.84%安の10722.55、創業板指数は1.19%安の2338.39、科創総合指数は0.34%安で取引を終えた。上海・深センの売買代金は約1兆3466億元と前日比で約48億元減少し、下落銘柄が上昇銘柄を上回った。海南自由貿易港の島全体封鎖1周年を材料に海南関連が上昇を主導し、康芝薬業が20%高のストップ高、凱撒旅業、海峡股份、海南発展、海汽集団などもストップ高となり、旅行・ホテル、免税店、空港・海運も上昇した。一方、AIハードウェア、CPO、電子部品、ヒューマノイドロボットなど従来の人気銘柄は下落した。"}, "why": {"zh": "指数波动不大但个股跌多涨少，资金正从拥挤的AI硬件切向有政策节点和假日预期的海南、旅游消费。", "en": "Indexes barely moved but decliners far outnumbered gainers: money is rotating from crowded AI hardware toward Hainan and travel plays with policy catalysts and holiday expectations.", "es": "Los índices apenas se movieron, pero hubo muchas más bajadas que subidas: el dinero rota desde el congestionado hardware de IA hacia Hainan y el consumo turístico con catalizadores de política y expectativas de vacaciones.", "ja": "指数の変動は小さかったが下落銘柄が多く、資金は混雑したAIハードウェアから、政策材料と休暇需要のある海南や旅行消費へとシフトしている。"}}, {"idx": "02", "tag": {"zh": "进展"}, "title": {"zh": "美股三大指数集体收涨：纳指涨1.92%，Anthropic 市值突破2万亿美元", "en": "Wall Street closes higher: Nasdaq up 1.92% as Anthropic tops $2 trillion in market value", "es": "Wall Street cierra al alza: el Nasdaq sube un 1,92 % y Anthropic supera los 2 billones de dólares de capitalización", "ja": "米国株は3日続伸　ナスダック1.92%高、Anthropicの時価総額が2兆ドルを突破"}, "body": {"zh": "当地时间12月18日，美股三大指数连续第三个交易日收涨。截至收盘，道指涨600.84点，涨幅1.23%，报49574.63点；标普500指数涨1.46%，报7301.33点；纳指涨1.92%，报24888.18点。本周纳指累涨5.51%，标普500指数累涨3.33%，道指累涨1.19%。AI巨头 Anthropic 大涨超12%，总市值突破2万亿美元、位居全球第七，将于下周纳入纳斯达克100指数；特斯拉涨超4%，英伟达、微软、苹果涨超2%；美光科技因财报后评级下调跌6.22%，耐克跌6.65%创2013年8月以来新低。美国10年期国债收益率升至约4.99%。", "en": "US stocks closed higher for a third straight session on December 18. The Dow Jones Industrial Average gained 600.84 points, or 1.23 percent, to 49,574.63; the S&P 500 rose 1.46 percent to 7,301.33; and the Nasdaq Composite climbed 1.92 percent to 24,888.18. For the week, the Nasdaq gained 5.51 percent, the S&P 500 3.33 percent and the Dow 1.19 percent. AI company Anthropic jumped more than 12 percent, with its market value surpassing $2 trillion as the world's seventh-largest company; it joins the Nasdaq-100 next week. Tesla rose more than 4 percent, while Nvidia, Microsoft and Apple each gained more than 2 percent. Micron fell 6.22 percent after a post-earnings downgrade and Nike dropped 6.65 percent to its lowest since August 2013. The 10-year US Treasury yield climbed to about 4.99 percent.", "es": "Las bolsas de EE. UU. cerraron al alza por tercera sesión consecutiva el 18 de diciembre. El Dow Jones subió 600,84 puntos, un 1,23 %, hasta 49.574,63; el S&P 500 ganó un 1,46 % hasta 7.301,33, y el Nasdaq Composite avanzó un 1,92 % hasta 24.888,18. En la semana, el Nasdaq sumó un 5,51 %, el S&P 500 un 3,33 % y el Dow un 1,19 %. La empresa de IA Anthropic se disparó más del 12 % y superó los 2 billones de dólares de capitalización, situándose como la séptima del mundo; entrará en el Nasdaq-100 la próxima semana. Tesla subió más del 4 % y Nvidia, Microsoft y Apple más del 2 %. Micron cayó un 6,22 % tras una rebaja de recomendación posterior a resultados y Nike perdió un 6,65 %, su mínimo desde agosto de 2013. El rendimiento del bono estadounidense a 10 años subió hasta cerca del 4,99 %.", "ja": "12月18日の米株式市場は3日続伸した。ダウ工業株30種平均は600.84ドル高（1.23%高）の49,574.63、S&P500種指数は1.46%高の7,301.33、ナスダック総合指数は1.92%高の24,888.18で終えた。週間ではナスダックが5.51%、S&P500が3.33%、ダウが1.19%上昇した。AI企業のAnthropicは12%超上昇し、時価総額が2兆ドルを突破して世界7位となり、来週ナスダック100に採用される。テスラは4%超高、エヌビディア、マイクロソフト、アップルは2%超高。マイクロンは決算後の格下げで6.22%安、ナイキは6.65%安と2013年8月以来の安値となった。米10年国債利回りは約4.99%に上昇した。"}, "why": {"zh": "AI叙事暂时压过通胀与高利率担忧，但美债收益率逼近5%、存储股大跌，说明资金对“AI交易”的分歧并未消失。", "en": "The AI story is outweighing inflation and rate worries for now, but Treasury yields near 5 percent and a memory-chip selloff show the debate over the AI trade is far from settled.", "es": "La narrativa de la IA pesa más por ahora que la inflación y los tipos altos, pero los rendimientos de los bonos cerca del 5 % y el desplome de las memorias muestran que el debate sobre el comercio de la IA sigue abierto.", "ja": "AI相場がインフレと高金利への懸念をひとまず上回っているが、米国債利回りは5%に接近しメモリー株は急落しており、「AIトレード」をめぐる見方は割れている。"}}, {"idx": "03", "tag": {"zh": "进展"}, "title": {"zh": "日本央行加息25个基点至1.5%，创1995年以来最高，年内第三次加息", "en": "Bank of Japan raises rates 25 basis points to 1.5%, highest since 1995 and third hike this year", "es": "El Banco de Japón sube los tipos 25 puntos básicos hasta el 1,5 %, máximos desde 1995 y tercera subida del año", "ja": "日銀が利上げ25bp、政策金利1.5%に　1995年以来の高水準、年内3回目"}, "body": {"zh": "12月18日，日本央行结束货币政策会议，决定将政策利率上调25个基点至1.5%，为1995年以来最高水平，也是今年6月、9月之后年内第三次加息。日本央行表示，受原油价格上涨、日元贬值和人工智能相关需求扩大影响，物价上涨压力正传导至消费端，11月核心CPI同比上涨2.6%；当前实际利率仍低、整体金融环境宽松，今后将根据经济与物价形势继续上调政策利率。行长植田和男称对加息步伐和时机没有预设立场，并释放偏鹰信号。决议公布后日元一度走强后回吐涨幅，美元对日元在161附近波动。", "en": "The Bank of Japan ended its policy meeting on December 18 and raised its policy rate by 25 basis points to 1.5 percent, the highest since 1995 and the third hike this year after June and September. The central bank said higher crude prices, a weaker yen and growing AI-related demand are pushing inflation through to consumers, with core CPI up 2.6 percent year on year in November. It noted that real rates remain low and financial conditions loose, and said it will keep raising the policy rate as the economy and prices evolve. Governor Kazuo Ueda said he has no preset view on the pace or timing of hikes, sounding hawkish. The yen strengthened briefly after the decision before giving up the gains, with the dollar around 161 yen.", "es": "El 18 de diciembre, el Banco de Japón cerró su reunión de política monetaria y elevó su tasa de referencia en 25 puntos básicos hasta el 1,5 %, su nivel más alto desde 1995 y la tercera subida del año tras junio y septiembre. La entidad señaló que el encarecimiento del crudo, la debilidad del yen y la mayor demanda ligada a la inteligencia artificial están trasladando la inflación al consumo, con el IPC subyacente subiendo un 2,6 % interanual en noviembre. Indicó que los tipos reales siguen bajos y las condiciones financieras son holgadas, y que seguirá subiendo la tasa según la economía y los precios. El gobernador, Kazuo Ueda, dijo que no tiene una opinión preestablecida sobre el ritmo ni el momento de las subidas y transmitió un tono restrictivo. El yen se fortaleció brevemente tras la decisión y luego devolvió las ganancias, con el dólar en torno a 161 yenes.", "ja": "12月18日、日銀は金融政策決定会合を終え、政策金利を25ベーシスポイント引き上げて1.5%とすることを決めた。1995年以来の高水準で、6月、9月に続く年内3回目の利上げとなる。日銀は、原油価格の上昇や円安、AI関連需要の拡大により物価上昇圧力が消費に波及しているとし、11月のコアCPIは前年同月比2.6%上昇したと説明。実質金利は依然低く金融環境は緩和的であり、今後も経済・物価情勢に応じて政策金利を引き上げるとした。植田和男総裁は利上げのペースや時期についてあらかじめ決めていないと述べ、タカ派寄りの姿勢を示した。決定後、円は一時強含んだ後に上げ幅を縮小し、ドル・円は161円前後で推移した。"}, "why": {"zh": "全球主要央行年末集体转鹰，日元却仍弱，日本货币政策正常化的真正考验是薪资与汇率。", "en": "Major central banks turned hawkish at year-end while the yen stayed weak; the real test for Japan's normalization is wages and the exchange rate.", "es": "Los principales bancos centrales giraron hacia una postura restrictiva a fin de año mientras el yen siguió débil; la verdadera prueba para la normalización de Japón son los salarios y el tipo de cambio.", "ja": "年末に主要中央銀行が一斉にタカ派へ傾くなか、円は依然弱い。日本の政策正常化の真の試練は賃金と為替相場にある。"}}, {"idx": "04", "tag": {"zh": "进展"}, "title": {"zh": "现货黄金周五跌约1%，本周累跌近2%录得周线两连跌", "en": "Spot gold falls about 1% on Friday and nearly 2% for the week, logging a second weekly decline", "es": "El oro al contado cae cerca de un 1 % el viernes y casi un 2 % en la semana, su segunda pérdida semanal consecutiva", "ja": "金現物が金曜に約1%安、週間で約2%下落し2週連続の下落"}, "body": {"zh": "12月18日纽约尾盘，现货黄金跌0.97%报3657.35美元/盎司，本周累计下跌1.99%；纽约商品交易所黄金期货报3673.10美元/盎司，本周累跌1.89%；现货白银跌1.23%报42.882美元/盎司，本周累跌2.14%。市场分析认为，美元走强、美债收益率上升以及美联储偏鹰预期削弱了无息资产的吸引力，而美国12月消费者信心指数终值升至56.4等因素又限制了跌幅。", "en": "In late New York trading on December 18, spot gold fell 0.97 percent to $3,657.35 an ounce, down 1.99 percent for the week, while COMEX gold futures settled at $3,673.10 an ounce, down 1.89 percent weekly. Spot silver fell 1.23 percent to $42.882 an ounce, a weekly loss of 2.14 percent. Analysts attributed the pressure to a stronger dollar, rising Treasury yields and hawkish Federal Reserve expectations that reduce the appeal of non-yielding assets, while a rise in the final December reading of US consumer sentiment to 56.4 limited the decline.", "es": "En el cierre de Nueva York del 18 de diciembre, el oro al contado cayó un 0,97 % hasta 3.657,35 dólares la onza, con un descenso semanal del 1,99 %, mientras los futuros del oro en COMEX cerraron en 3.673,10 dólares la onza, con una caída semanal del 1,89 %. La plata al contado bajó un 1,23 % hasta 42,882 dólares la onza, con una pérdida semanal del 2,14 %. Los analistas atribuyen la presión a un dólar más fuerte, el alza de los rendimientos de los bonos y las expectativas restrictivas de la Reserva Federal, que restan atractivo a los activos sin rendimiento, mientras que la mejora del índice final de confianza del consumidor de diciembre en EE. UU. hasta 56,4 limitó el descenso.", "ja": "12月18日のニューヨーク市場終盤、金現物は0.97%安の1オンス3,657.35ドルとなり、週間では1.99%下落した。COMEX の金先物は1オンス3,673.10ドルで取引を終え、週間では1.89%安。銀現物は1.23%安の42.882ドルで、週間では2.14%下落した。市場関係者は、ドル高や米国債利回りの上昇、FRBのタカ派姿勢への警戒が無利子資産の魅力を弱めた一方、12月の米消費者信頼感指数終値が56.4に改善したことが下げ幅を限定したと分析している。"}, "why": {"zh": "经历2026年剧烈波动后，金价进入高利率与避险需求拉扯的阶段：短期看美元与美债，长期支撑因素仍待重估。", "en": "After a wild 2026, gold is caught between high rates and safe-haven demand: the short term hinges on the dollar and Treasuries, while long-term supports need rethinking.", "es": "Tras un 2026 volátil, el oro queda atrapado entre tipos altos y demanda de refugio: a corto plazo mandan el dólar y los bonos, y los fundamentos de largo plazo deben reevaluarse.", "ja": "2026年の激しい変動を経て、金は高金利と逃避需要の綱引きにある。短期はドルと米国債次第で、長期の支えは再評価が必要だ。"}}, {"idx": "05", "title": {"zh": "国际油价涨跌不一，欧洲三大股指全线上涨", "en": "Oil prices diverge while Europe's three main stock indexes all rise", "es": "El petróleo cierra mixto y las tres principales bolsas europeas suben", "ja": "国際原油価格はまちまち、欧州3大株価指数はそろって上昇"}, "body": {"zh": "12月18日，国际油价涨跌不一：截至收盘，纽约商品交易所1月交货的轻质原油期货价格下跌26美分，收于每桶81.25美元，跌幅0.32%；2月交货的伦敦布伦特原油期货价格上涨36美分，收于每桶90.02美元，涨幅0.4%。同日欧洲三大股指全线上涨：英国富时100指数涨0.84%报10684.84点，法国 CAC40 指数涨0.99%报8154.31点，德国 DAX 指数涨1.15%报25464.88点。市场同时关注霍尔木兹海峡油轮触雷事件与七国集团财长会议。", "en": "Oil prices ended mixed on December 18. The February light sweet crude contract on the New York Mercantile Exchange settled 26 cents lower at $81.25 a barrel, down 0.32 percent, while London Brent crude for February delivery rose 36 cents to $90.02 a barrel, up 0.4 percent. Europe's three main stock indexes all rose: the UK FTSE 100 gained 0.84 percent to 10,684.84, France's CAC 40 rose 0.99 percent to 8,154.31 and Germany's DAX climbed 1.15 percent to 25,464.88. Investors were also watching reports of a tanker hitting a mine in the Strait of Hormuz and the G7 finance ministers' meeting.", "es": "El petróleo cerró mixto el 18 de diciembre. El crudo ligero para entrega en enero en Nueva York cayó 26 centavos hasta 81,25 dólares el barril, un 0,32 %, mientras el Brent de Londres para febrero subió 36 centavos hasta 90,02 dólares, un 0,4 %. Las tres principales bolsas europeas subieron: el FTSE 100 británico ganó un 0,84 % hasta 10.684,84 puntos, el CAC 40 francés un 0,99 % hasta 8.154,31 y el DAX alemán un 1,15 % hasta 25.464,88. Los inversores también seguían los informes sobre un petrolero que chocó contra una mina en el estrecho de Ormuz y la reunión de ministros de Finanzas del G7.", "ja": "12月18日の国際原油価格はまちまちだった。ニューヨーク市場の1月渡しのWTI先物は26セント安の1バレル81.25ドル（0.32%安）で終え、ロンドンの2月渡しブレント先物は36セント高の1バレル90.02ドル（0.4%高）となった。同日、欧州の主要3株価指数はそろって上昇し、英のFTSE100は0.84%高の10,684.84、仏のCAC40は0.99%高の8,154.31、独のDAXは1.15%高の25,464.88で取引を終えた。市場はホルムズ海峡でのタンカー触雷事案とG7財務相会合にも注目している。"}, "why": {"zh": "布伦特站上90美元而美国原油回落，供给扰动与需求预期出现分化；欧洲股市则跟随AI与能源板块一起修复。", "en": "Brent above $90 while US crude slipped shows supply disruptions diverging from demand expectations, while European equities recovered alongside AI and energy shares.", "es": "El Brent por encima de 90 dólares frente a un WTI en baja muestra que las perturbaciones de oferta y las expectativas de demanda divergen, mientras las bolsas europeas se recuperan con la IA y la energía.", "ja": "ブレントが90ドルを超える一方で米国原油が下落したことは、供給障害と需要見通しの乖離を示す。欧州株はAIとエネルギー株に支えられて回復した。"}}]}, {"key": "spo", "num": "04", "color": "#15803d", "deep": "#0f612c", "name": {"zh": "体育竞技", "en": "Sports", "es": "Deportes", "ja": "スポーツ"}, "items": [{"idx": "01", "title": {"zh": "斯诺克苏格兰公开赛：5名中国选手晋级八强，吴宜泽、斯佳辉领衔", "en": "Snooker Scottish Open: five Chinese players reach the quarter-finals, led by Wu Yize and Si Jiahui", "es": "Abierto de Escocia de snooker: cinco jugadores chinos llegan a cuartos de final, con Wu Yize y Si Jiahui al frente", "ja": "スヌーカー・スコットランドOP　中国勢5人が準々決勝へ、呉宜沢と斯佳輝がけん引"}, "body": {"zh": "当地时间12月18日，2026年斯诺克苏格兰公开赛在爱丁堡结束16进8的争夺。吴宜泽以4比0横扫张安达，斯佳辉在决胜局以4比3险胜赵心童，庞俊旭、周跃龙、吕昊天也分别击败各自对手，共5名中国选手跻身八强，占据八强席位的半数以上。四分之一决赛于19日展开。", "en": "The last-16 matches at the 2026 Scottish Open in Edinburgh finished on December 18 local time. Wu Yize swept Zhang Anda 4-0, Si Jiahui edged Zhao Xintong 4-3 in the deciding frame, and Pang Junxu, Zhou Yuelong and Lyu Haotian also won their matches, giving China five of the eight quarter-final places. The quarter-finals are played on December 19.", "es": "El 18 de diciembre (hora local) concluyeron los octavos de final del Abierto de Escocia de 2026 en Edimburgo. Wu Yize barrió a Zhang Anda por 4-0, Si Jiahui superó a Zhao Xintong por 4-3 en la manga decisiva y Pang Junxu, Zhou Yuelong y Lyu Haotian también ganaron sus partidos: cinco jugadores chinos se meten entre los ocho mejores, más de la mitad del cuadro. Los cuartos de final se disputan el 19 de diciembre.", "ja": "現地時間12月18日、エディンバラで行われた2026年スコットランド・オープンの16回戦が終了。呉宜沢が張安達を4-0で退け、斯佳輝は趙心童との最終局を制して4-3。龐俊旭、周躍龍、呂昊天もそれぞれ勝利し、中国勢5人が準々決勝に進出して8枠の半数以上を占めた。準々決勝は19日に行われる。"}, "why": {"zh": "八强占五席，意味着中国斯诺克已从零星突破进入集团冲冠阶段；接下来的每一场，都是同国对决与硬仗的混合考验。", "en": "Five of eight quarter-finalists means Chinese snooker has moved from lone breakthroughs to collective title contention; every remaining match mixes domestic duels with hard tests against the rest of the field.", "es": "Cinco de ocho cuartofinalistas muestran que el snooker chino ya no depende de un solo nombre y compite en bloque por el título; cada cruce restante mezcla duelos internos con pruebas exigentes.", "ja": "準々決勝8枠のうち5枠を中国勢が占めたことは、中国スヌーカーが単発の突破から集団での優勝争いへ進んだ証しだ。残る試合は同国対決と強敵との対戦が入り混じる。"}}, {"idx": "02", "title": {"zh": "CBA第15轮：上海加时104比98险胜同曦，古德温38分15助攻", "en": "CBA round 15: Shanghai edge Nanjing Tongxi 104-98 in overtime behind Goodwin's 38 points and 15 assists", "es": "CBA, jornada 15: Shanghái vence 104-98 en prórroga a Nanjing Tongxi con 38 puntos y 15 asistencias de Goodwin", "ja": "CBA第15節　上海が延長の末に同曦を104-98で振り切る、グッドウィン38得点15アシスト"}, "body": {"zh": "12月18日，CBA常规赛第15轮继续进行。上海队在主场与南京同曦鏖战至加时，最终以104比98取胜，外援古德温砍下38分并送出15次助攻，成为球队加时取胜的关键。", "en": "The 15th round of the CBA regular season continued on December 18. Shanghai beat Nanjing Tongxi 104-98 after overtime at home, with import Goodwin scoring 38 points and handing out 15 assists to power the extra-period win.", "es": "La decimoquinta jornada de la liga regular de la CBA continuó el 18 de diciembre. Shanghái derrotó en casa a Nanjing Tongxi por 104-98 tras la prórroga, con el extranjero Goodwin anotando 38 puntos y repartiendo 15 asistencias para decidir el tiempo extra.", "ja": "CBAレギュラーシーズン第15節は12月18日に続いた。上海は本拠地で南京同曦と延長戦にもつれ込み、104-98で競り勝った。外国人選手グッドウィンが38得点・15アシストを挙げて延長制勝の原動力となった。"}, "why": {"zh": "上海在加时赛依靠外援串联取胜，暴露出本土球员在关键回合的终结能力仍是短板；外援状态直接牵动积分榜中上游的排位。", "en": "Shanghai needed their import's playmaking to survive overtime, exposing how much mid-table teams still lean on foreigners in clutch possessions; that dependence will shape the upper half of the standings.", "es": "Shanghái necesitó la dirección de su extranjero para sobrevivir a la prórroga, señal de que los equipos de la zona media siguen dependiendo de los foráneos en los momentos clave; esa dependencia marcará la parte alta de la clasificación.", "ja": "上海が延長戦を外国人選手の采配で制したことは、中上位のチームが土壇場で依然として外国人頼みであることを浮き彫りにした。この依存度が順位表の行方を左右する。"}}, {"idx": "03", "title": {"zh": "北京全华班101比88胜天津，翟晓川6970分加冕队史得分王", "en": "Beijing win 101-88 over Tianjin with all-Chinese lineup as Zhai Xiaochuan becomes franchise scoring leader on 6,970 points", "es": "Pekín gana 101-88 a Tianjin con plantilla totalmente china y Zhai Xiaochuan se convierte en máximo anotador histórico del club con 6.970 puntos", "ja": "北京、全中国選手の布陣で天津に101-88　翟暁川が通算6970点で球団歴代得点王に"}, "body": {"zh": "12月18日，北京队以全华班阵容出战，101比88战胜天津队。翟晓川本场达成生涯里程碑，CBA生涯总得分升至6970分，成为北京队史得分王。在球队外援缺阵的情况下，本土球员承担了全部进攻任务。", "en": "Playing without imports on December 18, Beijing defeated Tianjin 101-88. Zhai Xiaochuan reached a career milestone, raising his CBA career total to 6,970 points to become the franchise's all-time leading scorer. With the team's foreign players absent, the local roster carried the entire offensive load.", "es": "El 18 de diciembre, Pekín jugó sin extranjeros y derrotó 101-88 a Tianjin. Zhai Xiaochuan alcanzó un hito personal: elevó su total en la CBA a 6.970 puntos para convertirse en el máximo anotador histórico del club. Sin los foráneos, los jugadores nacionales asumieron toda la carga ofensiva.", "ja": "12月18日、北京は外国人選手なしの全中国選手の布陣で天津に101-88と勝利。翟暁川が通算6970点に達し、球団歴代最多得点者となった。外国人選手を欠いた中、地元選手たちが得点面の役割をすべて担った。"}, "why": {"zh": "一场全华班的胜利与队史得分王同夜诞生，说明在外援政策收紧的赛季里，老将的稳定输出和本土轮换深度可能比单场外援爆发更值钱。", "en": "An all-Chinese win and a franchise scoring record on the same night underline a lesson for a season of tighter import rules: steady veterans and local depth can be worth more than one big night from a foreigner.", "es": "Un triunfo sin extranjeros y un récord histórico de anotación la misma noche dejan una lección en una temporada con reglas más estrictas para los foráneos: los veteranos regulares y la profundidad local pueden valer más que una gran actuación importada.", "ja": "外国人選手なしの勝利と球団得点記録が同じ夜に生まれたことは、外国人枠が引き締まったシーズンでは、ベテランの安定感と地元選手の層の厚さが、外国人選手の爆発力以上に価値を持つことを示している。"}}, {"idx": "04", "title": {"zh": "CBA其他场次：山西106比81大胜吉林，青岛95比76击败深圳", "en": "CBA round-up: Shanxi rout Jilin 106-81, Qingdao beat Shenzhen 95-76", "es": "CBA: Shanxi arrolla 106-81 a Jilin y Qingdao vence 95-76 a Shenzhen", "ja": "CBA他の試合　山西が吉林に106-81、青島が深圳に95-76で勝利"}, "body": {"zh": "12月18日，CBA常规赛第15轮其他比赛中，山西队106比81大胜吉林队，青岛队95比76击败深圳队，两场比赛均以两位数分差收场。随着圣诞与元旦前的密集赛程临近，中游球队之间的胜场差进一步缩小。", "en": "In other round-15 CBA games on December 18, Shanxi beat Jilin 106-81 and Qingdao defeated Shenzhen 95-76, both by double-digit margins. With a congested run of fixtures approaching before Christmas and New Year, the win gaps among mid-table teams are narrowing further.", "es": "En los demás partidos de la jornada 15 de la CBA disputados el 18 de diciembre, Shanxi goleó 106-81 a Jilin y Qingdao venció 95-76 a Shenzhen, ambos por márgenes de dos dígitos. Con la seguidilla de partidos previa a Navidad y Año Nuevo, las diferencias entre los equipos de media tabla se reducen aún más.", "ja": "12月18日のCBA第15節のその他の試合では、山西が吉林に106-81、青島が深圳に95-76と、いずれも2桁点差で勝利した。クリスマスと年末年始前の過密日程が近づく中、中位チーム間の勝差はさらに縮まっている。"}, "why": {"zh": "中游球队的差距被压缩到一两场球，接下来的密集赛程里，轮换深度和伤病管理将比单场爆发更能决定谁能守住季后赛席位。", "en": "With mid-table teams separated by a game or two, depth and injury management in the coming congested schedule will decide who holds a playoff place more than any single hot night.", "es": "Con los equipos de la zona media separados por uno o dos partidos, la profundidad de plantilla y la gestión de lesiones en el calendario congestionado decidirán quién conserva una plaza de playoffs más que una noche inspirada.", "ja": "中位チームの差が1、2試合に縮まった今、過密日程の中でローテーションの厚みとけが人の管理が、一晩の好調以上にプレーオフ圏内を守れるかを左右する。"}}, {"idx": "05", "title": {"zh": "NBA：弗拉格19岁拿下生涯首个三双，独行侠108比111惜败76人", "en": "NBA: 19-year-old Flagg records first career triple-double in Mavericks' 108-111 loss to 76ers", "es": "NBA: Flagg, de 19 años, logra su primer triple-doble en la derrota de Dallas 108-111 ante Filadelfia", "ja": "NBA　19歳フラッグが初のトリプルダブル、マーベリックスは108-111でシクサーズに惜敗"}, "body": {"zh": "12月18日，NBA常规赛，独行侠108比111不敌76人，19岁新星弗拉格砍下19分13篮板13助攻，收获生涯首个三双，成为独行侠队史第二位在青少年时期拿到三双的球员。步行者核心哈利伯顿确诊左腿腘绳肌二级拉伤，预计将缺阵一段时间。其他比赛，老鹰122比115击败掘金，开拓者108比100战胜步行者。", "en": "On December 18, the Dallas Mavericks lost 108-111 to the Philadelphia 76ers, but 19-year-old Flagg finished with 19 points, 13 rebounds and 13 assists for his first career triple-double, becoming the second teenager in franchise history to record one. Indiana star guard Haliburton was diagnosed with a grade-2 strain of the left hamstring and is expected to miss time. Elsewhere, Atlanta beat Denver 122-115 and Portland defeated Indiana 108-100.", "es": "El 18 de diciembre, los Dallas Mavericks cayeron 108-111 ante los Philadelphia 76ers, pero Flagg, de 19 años, firmó 19 puntos, 13 rebotes y 13 asistencias para su primer triple-doble profesional, el segundo de un adolescente en la historia de la franquicia. El base estrella de Indiana, Haliburton, fue diagnosticado con un desgarro de grado 2 en el isquiotibial izquierdo y estará fuera un tiempo. En otros partidos, Atlanta venció 122-115 a Denver y Portland derrotó 108-100 a Indiana.", "ja": "12月18日、NBAはダラス・マーベリックスがフィラデルフィア・セブンティシクサーズに108-111で敗れたが、19歳のフラッグが19得点13リバウンド13アシストでプロ初のトリプルダブルを達成し、球団史上2人目の10代トリプルダブル達成者となった。インディアナのエース、ハリバートンは左脚ハムストリングの肉離れ（グレード2）と診断され、当面の欠場が見込まれる。他の試合ではアトランタがデンバーに122-115、ポートランドがインディアナに108-100で勝利した。"}, "why": {"zh": "弗拉格的三双说明新一代全能锋线已经站上舞台，而哈利伯顿的伤情再次提醒步行者：围绕单核组织的体系，最怕的往往不是对手而是腿筋。", "en": "Flagg's triple-double shows the next generation of versatile forwards has arrived, while Haliburton's injury reminds Indiana that a single-creator system has more to fear from a hamstring than from any opponent.", "es": "El triple-doble de Flagg confirma la llegada de la nueva generación de aleros completos, mientras la lesión de Haliburton recuerda a Indiana que un sistema de un solo creador teme más a su propio isquiotibial que a cualquier rival.", "ja": "フラッグのトリプルダブルは万能型フォワードの新世代の台頭を示し、ハリバートンの負傷は、単一の創造役に頼るインディアナにとって最大の敵が相手ではなく自らの肉離れであることを改めて浮き彫りにした。"}}]}, {"key": "hot", "num": "05", "color": "#6d28d9", "deep": "#55209f", "name": {"zh": "网络热点", "en": "Trending", "es": "Tendencias", "ja": "ネット話題"}, "items": [{"idx": "01", "title": {"zh": "订婚后得知未婚夫是试管婴儿，女子选择退婚：生育知情权成热议焦点", "en": "Engagement called off after woman learns fiancé was conceived by IVF, triggering debate over the right to know about assisted reproduction", "es": "Una mujer rompe el compromiso al saber que su prometido fue concebido mediante fecundación in vitro: debate sobre el derecho a la información reproductiva", "ja": "婚約後に婚約者が体外受精で生まれたと知り女性が婚約解消　生殖に関する知情権が議論の的"}, "body": {"zh": "据荔枝新闻12月18日报道，一名女子在订婚后得知未婚夫系通过试管婴儿技术出生，经反复考虑后决定退婚，双方就彩礼返还与情感伤害产生争议。事件登上社交平台热搜，围绕“婚前是否有义务告知辅助生殖经历”“试管婴儿是否影响健康与后代”等问题，医生与法律界人士先后作出解读：试管婴儿技术本身不会改变一个人的健康状况，也不属于法律规定必须婚前告知的重大疾病，但婚姻建立在坦诚沟通之上，隐瞒重要家庭信息可能埋下信任隐患。", "en": "LiZhi News reported on December 18 that a woman called off her engagement after learning that her fiancé had been conceived through in vitro fertilisation. The two sides disagreed over the return of betrothal gifts and emotional hurt. The case trended online and prompted doctors and legal commentators to weigh in: IVF does not change a person's health status and is not a major illness that must be disclosed before marriage under the law, but marriage rests on candour, and hiding important family information can plant seeds of distrust.", "es": "El medio LiZhi News informó el 18 de diciembre de que una mujer rompió su compromiso tras saber que su prometido había sido concebido mediante fecundación in vitro. Las partes discutieron por la devolución de los regalos de compromiso y el daño emocional. El caso se volvió tendencia en redes y llevó a médicos y juristas a pronunciarse: la fecundación in vitro no altera la salud de la persona ni constituye una enfermedad grave que la ley obligue a revelar antes del matrimonio, pero el matrimonio se basa en la sinceridad y ocultar información familiar relevante puede sembrar desconfianza.", "ja": "荔枝新聞の12月18日の報道によると、女性が婚約後に婚約者が体外受精で生まれたことを知り、熟慮の末に婚約を解消した。両者は結納金の返還や精神的損害を巡って対立している。この出来事はSNSで検索上位に上がり、医師や法律の専門家が解説を寄せた。体外受精そのものは人の健康状態を変えず、法律上新婚前に告知が義務づけられる重大な疾患にも当たらないが、婚姻は率直な意思疎通を土台としており、重要な家庭背景を隠せば信頼のほころびになりかねない。"}, "why": {"zh": "争议的核心并非试管婴儿技术本身，而是亲密关系中“哪些信息必须主动说”的边界；法律划出底线，信任却要靠坦诚来填。", "en": "The dispute is less about IVF than about where the duty to disclose ends in an intimate relationship; the law sets the floor, but trust has to be built with candour.", "es": "La disputa no es tanto sobre la fecundación in vitro como sobre dónde termina el deber de informar en una relación íntima; la ley fija el mínimo, pero la confianza se construye con sinceridad.", "ja": "争点は体外受精そのものではなく、親密な関係で「どこまで進んで伝えるべきか」という境界だ。法律は下限を示すが、信頼は率直さでしか満たせない。"}}, {"idx": "02", "title": {"zh": "26岁短剧演员赵早儿意外离世，家属发讣告，追思会已举行", "en": "Short-drama actress Zhao Zao'er dies accidentally at 26; family issues obituary and holds memorial", "es": "La actriz de microdramas Zhao Zao'er fallece por un accidente a los 26 años; su familia publica el obituario y celebra un homenaje", "ja": "26歳のショートドラマ女優・趙早児さんが不慮の事故で死去　遺族が訃報、追悼式も"}, "body": {"zh": "12月15日，短剧演员赵早儿的家属发布讣告，称其于10月31日因意外离世，年仅26岁，追思会于12月16日举行。讣告未披露事故的具体经过，家属请求外界尊重隐私、勿信谣传谣。消息公布后，“曝短剧演员赵早儿死因”等话题登上微博热搜，业内人士与网友纷纷悼念，也有声音呼吁关注短剧行业年轻从业者的工作强度与安全保障。", "en": "On December 15, the family of short-drama actress Zhao Zao'er issued an obituary stating that she died accidentally on October 31 at the age of 26, with a memorial held on December 16. The notice did not disclose the circumstances of the accident, and the family asked the public to respect their privacy and not spread rumours. After the news broke, topics about her death trended on Weibo, with colleagues and netizens mourning her and some calling for more attention to the workload and safety of young workers in the short-drama industry.", "es": "El 15 de diciembre, la familia de la actriz de microdramas Zhao Zao'er publicó un obituario en el que informó de que falleció por un accidente el 31 de octubre a los 26 años; el homenaje se celebró el 16 de diciembre. El texto no detalló las circunstancias del accidente y la familia pidió respeto a su privacidad y que no se difundieran rumores. Tras conocerse la noticia, varios temas sobre su muerte se volvieron tendencia en Weibo; colegas e internautas la recordaron y algunos pidieron más atención a las cargas laborales y la seguridad de los jóvenes en la industria de los microdramas.", "ja": "12月15日、ショートドラマ女優の趙早児さんの遺族が訃報を発表し、10月31日に不慮の事故で亡くなったことを明らかにした。26歳だった。追悼式は12月16日に行われた。訃報は事故の詳細に触れておらず、遺族はプライバシーの尊重とデマを流さないよう求めた。報じられると微博で関連話題が検索上位に上がり、業界関係者やネットユーザーが追悼の言葉を寄せたほか、ショートドラマ業界の若手の労働環境や安全への配慮を求める声も上がった。"}, "why": {"zh": "短剧行业以极短周期、高强度拍摄著称，一位26岁演员的离去让“速度换流量”的代价被看见；比追问细节更重要的，是给年轻从业者更牢靠的安全网。", "en": "The short-drama business thrives on extremely tight schedules and high intensity; the loss of a 26-year-old makes the cost of trading speed for traffic visible, and building a sturdier safety net matters more than chasing details.", "es": "La industria de los microdramas se basa en plazos muy cortos y alta intensidad; la muerte de una actriz de 26 años hace visible el precio de cambiar velocidad por tráfico, y construir una red de seguridad más sólida importa más que perseguir detalles.", "ja": "ショートドラマ業界は極端に短い制作期間と高い負荷が特徴だ。26歳の女優の死は、速度を再生数と引き換える代償を可視化した。細部を追うことより、若手を守る確かな安全網を築くことのほうが重要だ。"}}, {"idx": "03", "title": {"zh": "雪豹闯入新疆乌什县牧民羊圈，咬死28只羊，林草部门介入理赔", "en": "Snow leopard breaks into shepherd's pen in Wushi County, Xinjiang, killing 28 sheep; forestry authorities step in on compensation", "es": "Un leopardo de las nieves entra en un corral de pastores en Wushi, Xinjiang, y mata a 28 ovejas; bosques y pastos intervienen en la compensación", "ja": "ユキヒョウが新疆ウイグル自治区烏什県の羊小屋に侵入、羊28頭を噛み殺す　林草部門が補償手続きへ"}, "body": {"zh": "12月18日，新疆阿克苏地区乌什县一名牧民的羊圈遭雪豹闯入，28只羊被咬死。当地林草部门证实，涉事雪豹为国家一级保护动物，已将其驱离并加强周边巡查；牧民损失将由野生动物肇事责任保险按约定比例理赔。工作人员提醒，冬季食物短缺时雪豹下山觅食的概率上升，牧民应加固圈舍、避免夜间单独驱赶。", "en": "On December 18, a snow leopard broke into a shepherd's pen in Wushi County, Aksu Prefecture, Xinjiang, killing 28 sheep. Local forestry and grassland authorities confirmed the animal is a first-class protected species under national law, drove it away and stepped up patrols around the area; the herder's losses will be compensated under a wildlife-damage insurance scheme at an agreed ratio. Officials warned that snow leopards are more likely to come down from the mountains for food in winter and advised herders to reinforce pens and avoid chasing the animal alone at night.", "es": "El 18 de diciembre, un leopardo de las nieves entró en el corral de un pastor en el condado de Wushi, prefectura de Aksu, Xinjiang, y mató a 28 ovejas. Las autoridades locales de silvicultura y pastizales confirmaron que el animal es una especie protegida de primera clase, lo ahuyentaron y reforzaron la vigilancia en los alrededores; las pérdidas del pastor serán indemnizadas mediante un seguro de daños causados por fauna silvestre según la proporción acordada. Los funcionarios advirtieron de que en invierno aumentan las probabilidades de que el leopardo baje a buscar alimento y recomendaron a los pastores reforzar los corrales y evitar perseguirlo solos de noche.", "ja": "12月18日、中国新疆ウイグル自治区アクス地区烏什県で、牧民の羊小屋にユキヒョウが侵入し、羊28頭が噛み殺された。現地の林草部門は、個体が国の第一級保護動物であることを確認したうえで追い払い、周辺の巡回を強化した。牧民の損失は野生動物による被害を補償する保険で取り決めの割合に従って補償される。担当者は、冬は餌を求めてユキヒョウが山から下りる確率が高まるとして、畜舎の補強や夜間に単独で追い払わないよう注意を呼びかけた。"}, "why": {"zh": "人兽冲突在生态恢复后会更频繁地出现，关键是让牧民“不因保护而受损”——保险理赔是否及时、足额，决定了保护政策能否被真正接受。", "en": "Human-wildlife conflict tends to grow more frequent as ecosystems recover; the key is to make sure herders do not bear the cost of conservation, and whether insurance pays promptly and fully will decide if protection policy wins acceptance on the ground.", "es": "El conflicto entre personas y fauna tiende a hacerse más frecuente a medida que se recuperan los ecosistemas; la clave es que los pastores no carguen con el coste de la conservación, y que el seguro pague con rapidez y en su totalidad decidirá si la política de protección se acepta de verdad.", "ja": "生態系の回復に伴い、人と野生動物の衝突はより頻繁になりやすい。鍵は牧民が保護の負担を負わないことであり、保険が迅速かつ十分に支払われるかどうかが、保護政策が現場で受け入れられるかを左右する。"}}, {"idx": "04", "title": {"zh": "爱斯基摩杓鹬被宣布灭绝：曾横跨美洲迁徙，如今再无一只留存", "en": "Eskimo curlew declared extinct: the bird that once migrated across the Americas is gone", "es": "Declaran extinto al zarapito esquimal: el ave que migraba por toda América ya no existe", "ja": "エスキモーコシャクシギが絶滅と宣告　南北アメリカを渡った鳥はもういない"}, "body": {"zh": "据新华社12月报道，加拿大鸟类学会在完成多年调查后正式宣布，曾每年往返于南美与加拿大北极苔原之间迁徙的爱斯基摩杓鹬已灭绝。这种鸻鹬类候鸟曾成群出现在北美草原，因过度狩猎和草原栖息地丧失数量急剧下降，最后一次可靠目击记录停留在上世纪60年代。此次宣布意味着该物种成为又一个被人类活动推至消失的迁徙鸟类。", "en": "Xinhua reported in December that the Canadian ornithological society, after years of surveys, formally declared the Eskimo curlew extinct, a shorebird that once migrated each year between South America and the Canadian Arctic tundra. The bird once appeared in large flocks on North American prairies, but overhunting and the loss of grassland habitat drove its numbers down sharply, with the last reliable sighting dating back to the 1960s. The declaration adds another migratory species to the list of birds lost to human activity.", "es": "La agencia Xinhua informó en diciembre de que la sociedad ornitológica canadiense declaró formalmente extinto al zarapito esquimal tras años de investigaciones, un ave que migraba cada año entre Sudamérica y la tundra ártica de Canadá. La especie formaba grandes bandadas en las praderas norteamericanas, pero la caza excesiva y la pérdida de hábitat de pradera redujeron drásticamente su población; el último avistamiento fiable se remonta a los años sesenta. El anuncio suma otra ave migratoria a la lista de especies perdidas por la actividad humana.", "ja": "新華社の12月の報道によると、カナダの鳥類学会が長年の調査を経て、南米とカナダの北極ツンドラの間を毎年往復していた渡り鳥エスキモーコシャクシギの絶滅を正式に宣告した。かつて北米の草原に大群で現れたが、乱獲と草原の生息地喪失で個体数が急減し、最後の確実な目撃は1960年代にさかのぼる。今回の宣告で、人間活動によって失われた渡り鳥のリストにまた一つの種が加わった。"}, "why": {"zh": "一种鸟的消失往往在几十年后才被“正式确认”，这种滞后本身就是警讯：当监测与保护跟不上，人类连告别都来得太晚。", "en": "A species is often formally confirmed lost only decades after it disappears, and that lag is itself a warning: when monitoring and protection fall behind, even the farewell comes too late.", "es": "Una especie suele confirmarse formalmente perdida décadas después de desaparecer, y ese retraso ya es una advertencia: cuando el monitoreo y la protección se quedan atrás, incluso la despedida llega tarde.", "ja": "種の消失が「正式に確認」されるのは、しばしば数十年後だ。この遅れ自体が警鐘である。監視と保護が追いつかなければ、人間は別れを告げることさえ遅れてしまう。"}}, {"idx": "05", "title": {"zh": "贷款70万买迈巴赫跑网约车引热议：高端专车的账，真算得过来吗", "en": "Borrowing 700,000 yuan to buy a Maybach for ride-hailing sparks debate: do the numbers work for premium bookings?", "es": "Pedir un préstamo de 700.000 yuanes para comprar un Maybach y trabajar en transporte con conductor genera debate: ¿salen las cuentas?", "ja": "70万元を借りてマイバッハを購入しネット配車に　高級送迎の採算は合うのか"}, "body": {"zh": "近日，一则“贷款70万元买迈巴赫跑网约车”的消息登上热搜。当事司机称，自己看重高端商务出行与婚庆、机场接送等细分订单，希望以更高单价摊薄成本。网友则为其算账：豪华车保费、保养、油耗与折旧远高于普通网约车，叠加每月车贷，需稳定接到高价订单才能覆盖支出。也有从业者提醒，高端专车订单集中在一线城市和特定时段，盲目加杠杆入行风险不小。", "en": "A story about a driver who borrowed 700,000 yuan to buy a Maybach for ride-hailing has trended online. The driver said he is targeting premium business travel, weddings and airport transfers, hoping higher fares will spread the costs. Netizens ran the numbers: insurance, maintenance, fuel and depreciation for a luxury car are far above those of ordinary ride-hailing vehicles, and with monthly loan payments the driver needs a steady flow of high-priced bookings just to break even. Industry veterans also warn that premium bookings cluster in first-tier cities and specific time slots, so entering with heavy leverage is risky.", "es": "Una historia sobre un conductor que pidió un préstamo de 700.000 yuanes para comprar un Maybach y trabajar en transporte con conductor se volvió tendencia. El conductor aseguró que apunta a viajes de negocios, bodas y traslados al aeropuerto, con tarifas más altas para diluir costes. Los internautas hicieron números: el seguro, el mantenimiento, el combustible y la depreciación de un coche de lujo superan con creces los de un vehículo común y, sumados a la cuota mensual del crédito, exigen una afluencia constante de reservas caras solo para cubrir gastos. Veteranos del sector advierten de que los pedidos premium se concentran en grandes ciudades y franjas horarias concretas, por lo que endeudarse fuerte para entrar es arriesgado.", "ja": "70万元を借りてマイバッハを購入し、ネット配車で働く運転手の話が検索上位に上がった。運転手は、高級ビジネス送迎や結婚式、空港送迎などの単価の高い注文に狙いを定め、高単価でコストを薄めたいと説明した。ネットユーザーは採算を試算し、高級車の保険料、整備費、燃料費、減価償却費は一般車を大きく上回り、毎月のローン返済も重なるため、高額注文を安定して取らなければ支出を賄えないと指摘。業界関係者も、高級送迎の注文は大都市や特定の時間帯に集中するため、過度な借り入れで参入するのは危険だと警鐘を鳴らした。"}, "why": {"zh": "这个故事真正值得讨论的不是“迈巴赫跑网约车”的反差感，而是个体在高杠杆下的现金流压力——当单价、订单密度和折旧有一个算错，账本就会立刻翻脸。", "en": "What deserves discussion is not the novelty of a Maybach doing ride-hailing but the cash-flow pressure of heavy leverage on an individual: miscalculate fares, order density or depreciation, and the ledger turns against you at once.", "es": "Lo que merece debate no es la novedad de un Maybach haciendo transporte con conductor, sino la presión de tesorería que supone un endeudamiento alto para una persona: si se falla en tarifas, densidad de pedidos o depreciación, las cuentas se vuelven en contra de inmediato.", "ja": "議論に値するのは「マイバッハでネット配車」という意外性ではなく、個人が過度な借り入れを抱えたときのキャッシュフロー圧力だ。単価、注文密度、減価償却のどれか一つを読み違えれば、収支は一瞬で悪化する。"}}]}, {"key": "ent", "num": "06", "color": "#db2777", "deep": "#b01a5f", "name": {"zh": "娱乐八卦", "en": "Entertainment", "es": "Entretenimiento", "ja": "エンタメ"}, "items": [{"idx": "01", "title": {"zh": "徐艺洋晒与儿子牵手照，“小豚”罕见露面引全网围观", "en": "Xu Yiyang shares photo holding her son's hand, giving a rare public glimpse of 'Xiaotun'", "es": "Xu Yiyang comparte una foto de la mano de su hijo y muestra por sorpresa a 'Xiaotun'", "ja": "徐芸洋が息子と手をつなぐ写真を公開　「小豚」のまれな姿に注目集まる"}, "body": {"zh": "12月18日，徐艺洋在社交平台晒出一张牵手照，画面中一只成人的手牵着一只小朋友的手，被网友认为是在公开儿子“小豚”的近况。相关话题迅速登上热搜。黄子韬与徐艺洋结婚后一直较为保护孩子隐私，此次分享被粉丝视为难得的“放粮”。截至发稿，两人未对照片作进一步说明。", "en": "On December 18, Xu Yiyang posted a hand-holding photo on social media showing an adult's hand holding a small child's hand, which netizens took as a rare public glimpse of her son, nicknamed Xiaotun. The topic quickly trended online. Huang Zitao and Xu Yiyang have largely shielded their child from public view since marrying, and fans treated the post as a rare treat. As of publication, neither had offered further comment on the photo.", "es": "El 18 de diciembre, Xu Yiyang publicó en redes sociales una foto en la que una mano adulta sostiene la mano de un niño pequeño, interpretada por los internautas como una breve muestra de su hijo, apodado Xiaotun. El tema se volvió tendencia al instante. Huang Zitao y Xu Yiyang han protegido en gran medida la privacidad del niño desde su boda, y los seguidores recibieron la publicación como un guiño poco habitual. Hasta el cierre de esta edición, ninguno había dado más explicaciones sobre la imagen.", "ja": "12月18日、徐芸洋がSNSに手をつなぐ写真を投稿した。大人の手が小さな子どもの手を握る様子で、ネットユーザーは息子の「小豚」の近況を公開したものと受け止めた。関連話題はすぐに検索上位へ。黄子韜と徐芸洋は結婚後、子どものプライバシーを守ってきたとされ、ファンは今回の投稿を珍しい「ごほうび」と喜んだ。記事執筆時点で、2人は写真についての追加説明をしていない。"}, "why": {"zh": "明星子女的“露脸”永远是流量密码，但一张只露手的照片也提示了另一种可能：分享与保护之间，可以只给到刚好让外界安心的程度。", "en": "A celebrity child's face is always clickbait, but a photo showing only a hand suggests another option: between sharing and protecting, parents can reveal just enough to satisfy curiosity without giving more away.", "es": "El rostro de los hijos de famosos siempre da clics, pero una foto que solo muestra una mano sugiere otra vía: entre compartir y proteger, los padres pueden enseñar justo lo necesario para calmar la curiosidad sin ceder más.", "ja": "有名人の子どもの顔は常にアクセス数を集めるが、手だけを見せる写真は別の可能性を示す。公開と保護の間で、好奇心を満たすのに必要な分だけ見せ、それ以上は明かさないという選択だ。"}}, {"idx": "02", "title": {"zh": "TFBOYS 私下聚会登热搜：网传三人同框，暂无官方确认", "en": "TFBOYS reunion dinner trends online: trio rumoured to have met privately, no official confirmation yet", "es": "Una supuesta cena privada de TFBOYS se vuelve tendencia: no hay confirmación oficial", "ja": "TFBOYS の私的な集まりが検索上位に　3人そろったとの情報も公式確認なし"}, "body": {"zh": "12月19日，话题“TFBOYS 私下聚会”登上微博热搜。有网友发文称王俊凯、王源、易烊千玺近日私下聚餐，并流传出若干聊天记录截图与目击描述，但截至发稿，三人及其工作室均未作出回应，也没有清晰的同框照片得到证实。由于三人自各自成立工作室后公开合体机会有限，任何“聚会”风声都会迅速点燃粉丝热情。", "en": "On December 19, the topic of a private TFBOYS gathering trended on Weibo. Some netizens claimed that Wang Junkai, Wang Yuan and Yi Yangqianxi had dined together privately recently, and several chat screenshots and eyewitness accounts circulated, but as of publication none of the three or their studios had responded, and no clear photo of them together had been verified. Since the trio began running separate studios, public appearances together have been rare, so any rumour of a get-together quickly ignites fan enthusiasm.", "es": "El 19 de diciembre, el tema de un encuentro privado de TFBOYS se volvió tendencia en Weibo. Algunos internautas aseguraron que Wang Junkai, Wang Yuan y Yi Yangqianxi cenaron juntos en privado recientemente, y circularon capturas de conversaciones y testimonios, pero al cierre de esta edición ninguno de los tres ni sus estudios habían respondido, ni se había verificado una foto clara de los tres juntos. Desde que cada uno abrió su propio estudio, las apariciones públicas del trío han sido escasas, por lo que cualquier rumor de reunión enciende de inmediato el entusiasmo de los fans.", "ja": "12月19日、微博で「TFBOYS の私的な集まり」という話題が検索上位に上がった。王俊凱、王源、易烊千璽の3人が最近私的に食事をしたとする投稿があり、チャットのスクリーンショットや目撃談が一部出回ったが、記事執筆時点で3人も各スタジオも応答しておらず、3人がそろった鮮明な写真も確認されていない。それぞれがスタジオを立ち上げて以降、3人が公の場でそろう機会は限られており、集まりのうわさが流れるたびにファンの熱が高まる。"}, "why": {"zh": "一条没有实锤的热搜能挂一整天，说明市场对“合体”的执念仍远超对作品的讨论；对粉丝是情怀，对行业则是提醒：稀缺感本身就是最大的商业价值。", "en": "An unconfirmed trending topic can stay up all day, showing that the market's fixation on a reunion still dwarfs discussion of their work; for fans it is nostalgia, for the industry a reminder that scarcity itself is the biggest commercial asset.", "es": "Un tema sin confirmar puede mantenerse todo el día en tendencias, señal de que la obsesión del mercado por una reunión sigue superando el debate sobre su obra; para los fans es nostalgia y para la industria, un recordatorio de que la escasez es el mayor activo comercial.", "ja": "確証のない話題が一日中検索上位に居座ることは、「再集結」への市場の執念が作品論をはるかに上回ることを示す。ファンには郷愁であり、業界には「希少性そのものが最大の商業価値」という教訓だ。"}}, {"idx": "03", "title": {"zh": "刘宇宁回丹东录制节目泪洒街头：从小城走出的歌手，回到起点没忍住", "en": "Liu Yuning weeps on the streets of his hometown Dandong while filming: the singer who left a small city couldn't hold back at the starting point", "es": "Liu Yuning llora en las calles de su Dandong natal durante una grabación: el cantante que salió de una ciudad pequeña no pudo contenerse al volver al origen", "ja": "劉宇寧が故郷・丹東での番組収録中に路上で涙　小さな街から出た歌手が原点でこらえきれず"}, "body": {"zh": "近日，音乐综艺《音乐缘计划》在辽宁丹东录制，歌手刘宇宁回到家乡参与拍摄。在街头录制环节，他提及自己从丹东走向更大舞台的经历时一度哽咽落泪，同行嘉宾与围观市民纷纷安慰。相关片段在网络流传后登上热搜，不少丹东网友留言欢迎他回家。", "en": "The music variety show Music Fate Plan was recently filmed in Dandong, Liaoning, and singer Liu Yuning returned home to take part. During a street-filming segment, he choked up and wept while talking about his path from Dandong to bigger stages, and fellow guests and local onlookers comforted him. Clips circulated online and trended, with many Dandong netizens leaving messages welcoming him home.", "es": "El programa de variedades musicales Music Fate Plan se grabó recientemente en Dandong, Liaoning, y el cantante Liu Yuning regresó a su ciudad natal para participar. En una secuencia rodada en la calle, se emocionó hasta las lágrimas al hablar de su camino desde Dandong hasta escenarios más grandes, y compañeros y vecinos lo consolaron. Los fragmentos circularon en internet y se volvieron tendencia, con muchos internautas de Dandong dándole la bienvenida a casa.", "ja": "音楽バラエティ番組「Music Fate Plan」が最近、遼寧省丹東で収録され、歌手の劉宇寧が故郷に戻って出演した。街頭での収録中、丹東から大きな舞台へ進んだ歩みを語る場面でこみ上げて泣き、共演者や見物の市民が慰めた。映像がネットで拡散して検索上位に上がり、丹東のネットユーザーからは「おかえり」のメッセージが相次いだ。"}, "why": {"zh": "观众爱看的不只是眼泪，而是一个从小城走出去的人仍愿意承认“那里是我的起点”；在人人忙着向上走的娱乐圈，这种回望格外稀缺。", "en": "What audiences respond to is not just the tears but a star from a small city who still calls it his starting point; in an industry where everyone is busy climbing, that look back is rare.", "es": "Al público no le conmueven solo las lágrimas, sino que alguien salido de una ciudad pequeña siga reconociéndola como su punto de partida; en una industria donde todos suben, esa mirada atrás es rara.", "ja": "観客の心を打つのは涙そのものではなく、小さな街から出た人物がそこを「自分の原点」と認め続けていることだ。上を目指すことに忙しい芸能界で、こうした振り返りは貴重だ。"}}, {"idx": "04", "title": {"zh": "网友整理QQ音乐年度播放前50：李荣浩《恋人》第一，周杰伦《晴天》第三", "en": "Netizens compile QQ Music's top 50 songs of the year: Li Ronghao's 'Lover' No.1, Jay Chou's 'Sunny Day' No.3", "es": "Internautas recopilan las 50 canciones del año en QQ Music: 'Lover' de Li Ronghao, primera; 'Sunny Day' de Jay Chou, tercera", "ja": "ネットでQQ音楽の年間再生回数上位50曲　李栄浩「恋人」が1位、周杰倫「晴天」は3位"}, "body": {"zh": "近日，有网友在社交平台整理并发布了一份“QQ音乐2026年度单曲播放量前50”榜单，引发乐迷热议。榜单显示，李荣浩的《恋人》位列第一，周杰伦的《晴天》排名第三，前50名中有9首歌曲播放量破亿。需要说明的是，该榜单由网友根据平台公开数据整理，QQ音乐官方并未发布同名年度榜单，数据口径与统计周期尚不完全明确。", "en": "Recently, a netizen compiled and posted a QQ Music 2026 top 50 songs by streams list on social media, sparking discussion among music fans. Li Ronghao's Lover topped the list, Jay Chou's Sunny Day came third, and nine songs in the top 50 surpassed 100 million streams. The list was compiled by a netizen from publicly visible platform data rather than released officially by QQ Music, and the exact counting method and period are not fully clear.", "es": "Recientemente, un internauta recopiló y publicó en redes sociales una lista de las 50 canciones más escuchadas de 2026 en QQ Music, que despertó debate entre los melómanos. Lover, de Li Ronghao, encabeza la lista; Sunny Day, de Jay Chou, queda en tercer lugar, y nueve canciones del top 50 superan los 100 millones de reproducciones. La lista fue elaborada por un internauta a partir de datos públicos de la plataforma, no es un ranking oficial de QQ Music, y el criterio exacto de conteo y el periodo no están del todo claros.", "ja": "最近、ネットユーザーが「QQ音楽2026年度シングル再生回数トップ50」をまとめてSNSに投稿し、音楽ファンの間で話題になった。李栄浩の「恋人」が1位、周杰倫の「晴天」が3位で、トップ50のうち9曲が再生回数1億回を超えた。なお、このリストはネットユーザーがプラットフォームの公開データをもとに整理したもので、QQ音楽の公式ランキングではなく、集計基準や集計期間も完全には明らかでない。"}, "why": {"zh": "榜单里短视频热歌与二十年前的老歌同框，说明“新歌靠算法、老歌靠记忆”两条流量逻辑正在并行；排名有争议不奇怪，真正被验证的是经典歌曲的长期复听率。", "en": "Viral short-video hits sharing a chart with songs two decades old shows two traffic logics running in parallel: new songs rely on algorithms, old ones on memory; the exact ranking is debatable, but what it really confirms is the staying power of classic tracks.", "es": "Que éxitos virales de video corto convivan con canciones de hace dos décadas muestra dos lógicas de circulación paralelas: lo nuevo depende del algoritmo y lo viejo de la memoria; el orden exacto es discutible, pero lo que de verdad confirma es la capacidad de permanencia de los clásicos.", "ja": "ショート動画発のヒット曲と20年前の曲が同じチャートに並ぶことは、新曲はアルゴリズムに、旧曲は記憶に支えられるという二つの流通の論理が並行していることを示す。順位の細部は議論の余地があるが、本当に確認できるのは名曲の長期にわたる再聴率だ。"}}, {"idx": "05", "title": {"zh": "《复联5》内地上映首个周五票房1.145亿，累计4.73亿领跑12月档", "en": "'Avengers 5' takes 114.5 million yuan on its first Friday in mainland cinemas, reaching 473 million yuan to lead December", "es": "'Avengers 5' recauda 114,5 millones de yuanes en su primer viernes en China y acumula 473 millones, líder de diciembre", "ja": "「アベンジャーズ5」、中国本土の公開初金曜に1億1450万元　累計4億7300万元で12月興行をけん引"}, "body": {"zh": "据猫眼专业版12月18日的初步统计，《复仇者联盟5》内地上映后热度不减，12月18日（周五）单日票房约1.145亿元，上映以来累计票房达到4.73亿元，暂时领跑12月内地影市。业内预计周末两日将继续贡献主要票房，其最终落点取决于后续口碑与排片变化。", "en": "According to preliminary Maoyan Pro data for December 18, Avengers 5 remains strong in mainland Chinese cinemas, grossing about 114.5 million yuan on Friday, December 18, for a cumulative 473 million yuan since release and temporarily leading the December box office. Analysts expect the weekend to supply most of the coming revenue, with the final total depending on word of mouth and scheduling changes.", "es": "Según las estimaciones preliminares de Maoyan Pro del 18 de diciembre, Avengers 5 mantiene el ritmo en las salas de China continental, con unos 114,5 millones de yuanes el viernes 18 de diciembre y un acumulado de 473 millones desde su estreno, liderando por ahora la taquilla de diciembre. Los analistas esperan que el fin de semana aporte la mayor parte de los ingresos próximos, y el total final dependerá del boca a boca y de los cambios de programación.", "ja": "猫眼專業版の12月18日の速報値によると、「アベンジャーズ5」は中国本土の公開後も勢いが衰えず、12月18日（金）の1日興行収入は約1億1450万元、公開からの累計は4億7300万元に達し、12月の中国本土興行を暫定トップで走っている。業界関係者は、週末2日間が引き続き主要な興行を稼ぐとみており、最終的な着地は口コミと上映スケジュールの変化次第だとしている。"}, "why": {"zh": "在进口大片供给起伏的年份，《复联5》上映初期就能撑起大盘，说明影院仍离不开“确定性大片”；但累计能否继续走高，要看第二周口碑能不能留住非粉丝观众。", "en": "In a year of uneven imported blockbuster supply, Avengers 5 carrying the market in its opening days shows cinemas still depend on sure-fire tentpoles; whether it keeps climbing depends on whether word of mouth can hold non-fan viewers in week two.", "es": "En un año de oferta irregular de grandes estrenos importados, que Avengers 5 sostenga el mercado en sus primeros días demuestra que las salas siguen dependiendo de los tanques seguros; que siga subiendo dependerá de si el boca a boca retiene al público no fanático en la segunda semana.", "ja": "輸入大作の供給が安定しない年において、「アベンジャーズ5」が公開直後に市場を支えることは、映画館が依然として「確実な大作」に依存していることを示す。さらに伸びるかは、2週目に口コミがファン以外の観客をつなぎ止められるかどうかだ。"}}]}]}/*__END__*/;
+
+  /* ===== UI 文案（与内容分离，四语齐全） ===== */
+  var I18N = {
+    "zh": {
+      "dateSub": "每日简报", "calBtn": "往期日历", "calFoot": "带圆点的日期可查看当日存档",
+      "tag": "进展", "why": "看点：", "badge": "精 选",
+      "calWeek": ["日", "一", "二", "三", "四", "五", "六"],
+      "calTitle": function (y, m) { return y + " 年 " + m + " 月"; }
+    },
+    "en": {
+      "dateSub": "DAILY BRIEFING", "calBtn": "Archive", "calFoot": "Dots mark dates with a saved issue",
+      "tag": "UPDATE", "why": "Why: ", "badge": "EDITOR'S PICK",
+      "calWeek": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      "calTitle": function (y, m) { return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1] + " " + y; }
+    },
+    "es": {
+      "dateSub": "BOLETÍN DIARIO", "calBtn": "Archivo", "calFoot": "Los puntos marcan fechas con ejemplar guardado",
+      "tag": "ACTUALIZACIÓN", "why": "Por qué: ", "badge": "DESTACADO",
+      "calWeek": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+      "calTitle": function (y, m) { return m + " · " + y; }
+    },
+    "ja": {
+      "dateSub": "デイリーブリーフィング", "calBtn": "バックナンバー", "calFoot": "点のついた日付は保存された号があります",
+      "tag": "続報", "why": "見どころ：", "badge": "特集",
+      "calWeek": ["日", "月", "火", "水", "木", "金", "土"],
+      "calTitle": function (y, m) { return y + "年" + m + "月"; }
+    }
+  };
+  var LANGS = ["zh", "en", "es", "ja"];
+  var LANG_LABEL = { "zh": "中文", "en": "EN", "es": "ES", "ja": "日本語" };
+  var LANG_LABEL_FULL = { "zh": "中文", "en": "English", "es": "Español", "ja": "日本語" };
+  var LANG_HTML = { "zh": "zh-CN", "en": "en", "es": "es", "ja": "ja" };
+
+  // 小国旗（内联 SVG，避免外部图标依赖与 emoji 平台差异）
+  function flag(lang) {
+    if (lang === "zh") return '<svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#de2910"/><g fill="#ffde00"><circle cx="5" cy="4" r="2.2"/><circle cx="9" cy="2.4" r="0.8"/><circle cx="10" cy="4" r="0.8"/><circle cx="9" cy="5.6" r="0.8"/><circle cx="7" cy="6.6" r="0.8"/></g></svg>';
+    if (lang === "en") return '<svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="2"/><rect x="13" width="4" height="20" fill="#fff"/><rect y="8" width="30" height="4" fill="#fff"/><rect x="14" width="2" height="20" fill="#c8102e"/><rect y="9" width="30" height="2" fill="#c8102e"/></svg>';
+    if (lang === "es") return '<svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>';
+    return '<svg class="fl" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5.5" fill="#bc002d"/></svg>';
+  }
+
+  /* ===== 工具 ===== */
+  function T(obj, lang) {
+    if (obj == null) return "";
+    if (typeof obj === "string") return obj;
+    if (obj[lang] != null) return obj[lang];
+    return obj.zh != null ? obj.zh : "";
+  }
+  function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  function bing(q) { return "https://www.bing.com/search?q=" + encodeURIComponent(q); }
+  function fmtDate(d, lang) {
+    var y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+    if (lang === "zh") return y + "." + pad(m) + "." + pad(day);
+    if (lang === "ja") return y + "年" + m + "月" + day + "日";
+    if (lang === "es") return day + " " + ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][m-1] + " " + y;
+    return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1] + " " + day + ", " + y;
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function titleHtml(titleObj, hlObj, lang) {
+    var title = T(titleObj, lang);
+    var hl = T(hlObj, lang);
+    var inner = esc(title);
+    if (hl && title.indexOf(hl) >= 0) {
+      var i = title.indexOf(hl);
+      inner = esc(title.slice(0, i)) + '<span class="hl">' + esc(hl) + "</span>" + esc(title.slice(i + hl.length));
+    }
+    return '<a class="lk" href="' + bing(title) + '" target="_blank" rel="noopener">' + inner + "</a>";
+  }
+
+  /* ===== 语言检测：localStorage > 浏览器语言 > 系统时区 > 中文 ===== */
+  function detectLang() {
+    try { var s = localStorage.getItem("timab_lang"); if (s && LANGS.indexOf(s) >= 0) return s; } catch (e) {}
+    var nav = (navigator.language || "").toLowerCase();
+    if (/^zh/.test(nav)) return "zh";
+    if (/^ja/.test(nav)) return "ja";
+    if (/^es/.test(nav)) return "es";
+    if (/^en/.test(nav)) return "en";
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (/^Asia\/Tokyo/.test(tz)) return "ja";
+    if (/Europe\/Madrid|America\/(Mexico_City|Bogota|Lima|Santiago|Caracas|Guatemala|La_Paz|San_Jose|Panama|Asuncion|Montevideo|Havana|El_Salvador|Managua|Tegucigalpa|Costa_Rica|San_Salvador)|America\/Argentina\//.test(tz)) return "es";
+    if (/^(Europe|America|Australia)\//.test(tz)) return "en";
+    return "zh";
+  }
+
+  var curLang = "zh";
+  var langOpen = false;
+
+  /* ===== 渲染 ===== */
+  function renderChrome(lang) {
+    var i18n = I18N[lang];
+    document.documentElement.lang = LANG_HTML[lang];
+    // 报头信息行
+    var metaEl = document.getElementById("metaRow");
+    if (metaEl) metaEl.textContent = T(BRIEFING.meta, lang);
+    // 大日期
+    var md = document.getElementById("mastDate");
+    if (md) {
+      var d = new Date(BRIEFING.date + "T00:00:00");
+      md.innerHTML = fmtDate(d, lang) + "<small>" + esc(i18n.dateSub) + "</small>";
+    }
+    // 文档标题
+    var siteName = (lang === "zh") ? "提马早报" : "TIMAB DAILY";
+    document.title = siteName + " · " + fmtDate(new Date(BRIEFING.date + "T00:00:00"), lang);
+    // 导航签
+    var nav = document.getElementById("navChips");
+    if (nav) {
+      var order = ["pick"].concat(BRIEFING.sections.map(function (s) { return s.key; }));
+      nav.innerHTML = "";
+      order.forEach(function (key) {
+        if (key === "pick") {
+          var a = document.createElement("a");
+          a.className = "chip-pick"; a.href = "#pick"; a.setAttribute("data-nav", "pick");
+          a.textContent = T(BRIEFING.spotlight.badge, lang);
+          nav.appendChild(a);
+        } else {
+          var sec = null;
+          BRIEFING.sections.forEach(function (s) { if (s.key === key) sec = s; });
+          if (!sec) return;
+          var b = document.createElement("a");
+          b.href = "#" + key; b.setAttribute("data-nav", key);
+          b.style.borderColor = sec.color; b.style.color = sec.deep;
+          b.textContent = T(sec.name, lang);
+          nav.appendChild(b);
+        }
+      });
+    }
+    // 日历文案
+    var cb = document.getElementById("calBtnText"); if (cb) cb.textContent = i18n.calBtn;
+    var cw = document.getElementById("calWeek");
+    if (cw) { cw.innerHTML = ""; i18n.calWeek.forEach(function (w) { var s = document.createElement("span"); s.textContent = w; cw.appendChild(s); }); }
+    var cf = document.getElementById("calFoot"); if (cf) cf.textContent = i18n.calFoot;
+    // 语言切换器（国旗触发 + 下拉）
+    var ls = document.getElementById("langSwitch");
+    if (ls) {
+      ls.className = "lang-switch" + (langOpen ? " open" : "");
+      ls.innerHTML = "";
+      var trig = document.createElement("button");
+      trig.type = "button"; trig.className = "lang-trigger"; trig.id = "langTrigger";
+      trig.setAttribute("aria-haspopup", "true");
+      trig.setAttribute("aria-expanded", langOpen ? "true" : "false");
+      trig.innerHTML = flag(curLang) + '<span class="caret">▾</span>';
+      trig.addEventListener("click", function (e) {
+        e.stopPropagation();
+        langOpen = !langOpen;
+        ls.classList.toggle("open", langOpen);
+        trig.setAttribute("aria-expanded", langOpen ? "true" : "false");
+      });
+      ls.appendChild(trig);
+      var menu = document.createElement("div");
+      menu.className = "lang-menu"; menu.setAttribute("role", "menu");
+      LANGS.forEach(function (l) {
+        var item = document.createElement("button");
+        item.type = "button"; item.className = "lang-item" + (l === curLang ? " sel" : "");
+        item.setAttribute("role", "menuitem"); item.setAttribute("data-lang", l);
+        item.innerHTML = flag(l) + '<span class="lbl">' + LANG_LABEL_FULL[l] + "</span>";
+        item.addEventListener("click", function (e) {
+          e.stopPropagation();
+          setLang(l);
+        });
+        menu.appendChild(item);
+      });
+      ls.appendChild(menu);
+    }
+  }
+
+  function renderContent(lang) {
+    var i18n = I18N[lang];
+    var html = "";
+    // 精选
+    var sp = BRIEFING.spotlight;
+    html += '<section class="spotlight" id="pick">'
+      + '<div class="badge"><i></i>' + esc(T(sp.badge, lang)) + "</div>"
+      + "<h2>" + titleHtml(sp.title, sp.hl, lang) + "</h2>"
+      + '<div class="body">' + esc(T(sp.body, lang)) + "</div>"
+      + '<div class="why"><b>' + esc(i18n.why) + "</b>" + esc(T(sp.why, lang)) + "</div>"
+      + "</section>";
+    // 分类
+    html += '<div class="grid">';
+    BRIEFING.sections.forEach(function (sec) {
+      html += '<section class="card" id="' + sec.key + '" style="--ac:' + sec.color + "; --ac-deep:" + sec.deep + ';">'
+        + '<div class="sec-head"><span class="sec-num">' + sec.num + "</span>"
+        + "<h3>" + esc(T(sec.name, lang)) + "</h3>"
+        + '<span class="en">' + sec.key.toUpperCase() + "</span></div>";
+      (sec.items || []).forEach(function (it) {
+        html += '<div class="item">';
+        html += '<div class="t"><span class="idx">' + it.idx + "</span>";
+        if (it.tag) html += '<span class="tag">' + esc(it.tag[lang] != null ? it.tag[lang] : i18n.tag) + "</span>";
+        html += titleHtml(it.title, it.hl, lang) + "</div>";
+        html += '<div class="d">' + esc(T(it.body, lang)) + "</div>";
+        html += '<div class="why"><b>' + esc(i18n.why) + "</b>" + esc(T(it.why, lang)) + "</div>";
+        html += "</div>";
+      });
+      html += "</section>";
+    });
+    html += "</div>";
+    var content = document.getElementById("content");
+    if (content) content.innerHTML = html;
+    // 页脚
+    var risk = document.getElementById("risk");
+    if (risk) risk.textContent = T(BRIEFING.risk, lang);
+  }
+
+  function setLang(lang) {
+    if (LANGS.indexOf(lang) < 0) lang = "zh";
+    curLang = lang;
+    langOpen = false;
+    try { localStorage.setItem("timab_lang", lang); } catch (e) {}
+    renderChrome(lang);
+    renderContent(lang);
+  }
+
+  /* ===== 往期日历（保留原逻辑，文案随语言） ===== */
+  function initCalendar() {
+    var btn = document.getElementById("calBtn");
+    var pop = document.getElementById("calPop");
+    var grid = document.getElementById("calGrid");
+    var title = document.getElementById("calTitle");
+    if (!btn || !pop || !grid || !title) return;
+
+    var parts = BRIEFING.date.split("-");
+    var todayKey = parts[0].slice(2) + parts[1] + parts[2];
+    var cur = { y: +parts[0], m: +parts[1] };
+    var has = {};
+    for (var i = 0; i < ARCHIVE_DATES.length; i++) { has[ARCHIVE_DATES[i]] = 1; }
+    var HIST_BASE = /\/history\//.test(location.pathname) ? "./" : "history/";
+
+    function ckey(y, m, d) { return String(y).slice(2) + pad(m) + pad(d); }
+
+    function render() {
+      var i18n = I18N[curLang];
+      title.textContent = i18n.calTitle(cur.y, cur.m);
+      grid.innerHTML = "";
+      var start = new Date(cur.y, cur.m - 1, 1).getDay();
+      var days = new Date(cur.y, cur.m, 0).getDate();
+      for (var b = 0; b < start; b++) {
+        var blank = document.createElement("span");
+        blank.className = "cal-cell is-empty"; grid.appendChild(blank);
+      }
+      for (var d = 1; d <= days; d++) {
+        var k = ckey(cur.y, cur.m, d);
+        var cell = document.createElement("span");
+        cell.className = "cal-cell" + (has[k] ? " has" : "") + (k === todayKey ? " is-today" : "");
+        cell.textContent = d;
+        if (has[k]) {
+          cell.setAttribute("role", "link"); cell.setAttribute("tabindex", "0");
+          cell.title = cur.y + "-" + pad(cur.m) + "-" + pad(d) + " 存档";
+          (function (target) {
+            var go = function () { window.open(HIST_BASE + target + ".html", "_blank", "noopener"); };
+            cell.addEventListener("click", go);
+            cell.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+          })(k);
+        }
+        grid.appendChild(cell);
+      }
+    }
+    function toggle(open) {
+      pop.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) render();
+    }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); toggle(pop.hidden); });
+    document.getElementById("calPrev").addEventListener("click", function () { cur.m--; if (cur.m < 1) { cur.m = 12; cur.y--; } render(); });
+    document.getElementById("calNext").addEventListener("click", function () { cur.m++; if (cur.m > 12) { cur.m = 1; cur.y++; } render(); });
+    document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target)) toggle(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) toggle(false); });
+  }
+
+  /* ===== 启动 ===== */
+  function boot() {
+    curLang = detectLang();
+    renderChrome(curLang);
+    renderContent(curLang);
+    initCalendar();
+    // 关闭语言下拉：点击外部 / Esc
+    document.addEventListener("click", function (e) {
+      var ls = document.getElementById("langSwitch");
+      if (ls && langOpen && !ls.contains(e.target)) {
+        langOpen = false;
+        ls.classList.remove("open");
+        var t = document.getElementById("langTrigger");
+        if (t) t.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && langOpen) {
+        langOpen = false;
+        var ls = document.getElementById("langSwitch");
+        if (ls) ls.classList.remove("open");
+        var t = document.getElementById("langTrigger");
+        if (t) t.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else { boot(); }
+})();
+</script>
+</body>
+</html>
