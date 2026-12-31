@@ -304,6 +304,8 @@
   }
   .masthead { border-bottom: none; position: relative; }
   .masthead > * { position: relative; z-index: 1; }
+  /* 报头标题行（含 .mast-side 的语言/日历弹层）须高于后面的 .nav-chips（同为 z-index:1 时后出现的兄弟会盖住弹层） */
+  .masthead > .mast-title-row { z-index: 3; }
   .masthead::before {
     content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 5px; z-index: 2;
     background: linear-gradient(90deg,#4c1d95 0%,#e6b422 24%,#db2777 50%,#e6b422 76%,#4c1d95 100%);
