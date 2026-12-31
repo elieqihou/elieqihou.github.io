@@ -262,6 +262,25 @@
 
   .noscript-note { padding: 40px 0; text-align: center; color: var(--ink-faint); }
 
+  /* ===== 回到顶部：右下角浮动按钮（2026-12-31 新增，所有页面共用） =====
+     固定在视口右偏下角，滚动超过 420px 后淡入；配色吃主题令牌（--accent / --paper），
+     自动随工作日/节气/节庆主题变化。 */
+  .to-top {
+    position: fixed; right: clamp(14px, 2.4vw, 30px); bottom: clamp(16px, 2.6vw, 32px); z-index: 50;
+    width: 46px; height: 46px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid color-mix(in srgb, var(--paper) 30%, transparent); border-radius: 50%;
+    background: var(--accent); color: var(--paper); cursor: pointer;
+    box-shadow: 0 10px 26px -8px rgba(28, 27, 23, .45), 0 2px 6px rgba(28, 27, 23, .16);
+    opacity: 0; visibility: hidden; transform: translateY(10px) scale(.94);
+    transition: opacity .22s ease, transform .22s ease, visibility .22s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .to-top.show { opacity: 1; visibility: visible; transform: none; }
+  .to-top:hover { background: color-mix(in srgb, var(--accent) 86%, #ffffff); box-shadow: 0 14px 30px -8px rgba(28, 27, 23, .5), 0 2px 6px rgba(28, 27, 23, .18); transform: translateY(-2px); }
+  .to-top:active { transform: translateY(0) scale(.96); }
+  .to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .to-top svg { width: 20px; height: 20px; display: block; }
+  @media (prefers-reduced-motion: reduce) { .to-top, .to-top.show { transition: none; transform: none; } }
+
   @media (max-width: 640px) {
     .mast-title-row { flex-wrap: wrap; }
     .mast-side { align-items: flex-start; }
@@ -336,6 +355,13 @@
   <footer class="risk" id="risk">风险提示：本简报仅作信息汇总，其中涉及的数据不构成任何投资建议。</footer>
 </div>
 
+<!-- 回到顶部：右下角浮动按钮（滚动后出现，点击平滑回顶；文案由 renderChrome 按语言写入） -->
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
 <script>
 (function () {
   /* ===== 数据（每日构建时由 build_i18n.py 注入，缺语言回退中文） ===== */
@@ -346,25 +372,25 @@
   /* ===== UI 文案（与内容分离，四语齐全） ===== */
   var I18N = {
     "zh": {
-      "dateSub": "每日简报", "calBtn": "往期日历", "calFoot": "带圆点的日期可查看当日存档",
+      "dateSub": "每日简报", "calBtn": "往期日历", "calFoot": "带圆点的日期可查看当日存档", "toTop": "回到顶部",
       "tag": "进展", "why": "看点：", "badge": "精 选",
       "calWeek": ["日", "一", "二", "三", "四", "五", "六"],
       "calTitle": function (y, m) { return y + " 年 " + m + " 月"; }
     },
     "en": {
-      "dateSub": "DAILY BRIEFING", "calBtn": "Archive", "calFoot": "Dots mark dates with a saved issue",
+      "dateSub": "DAILY BRIEFING", "calBtn": "Archive", "calFoot": "Dots mark dates with a saved issue", "toTop": "Back to top",
       "tag": "UPDATE", "why": "Why: ", "badge": "EDITOR'S PICK",
       "calWeek": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
       "calTitle": function (y, m) { return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m-1] + " " + y; }
     },
     "es": {
-      "dateSub": "BOLETÍN DIARIO", "calBtn": "Archivo", "calFoot": "Los puntos marcan fechas con ejemplar guardado",
+      "dateSub": "BOLETÍN DIARIO", "calBtn": "Archivo", "calFoot": "Los puntos marcan fechas con ejemplar guardado", "toTop": "Volver arriba",
       "tag": "ACTUALIZACIÓN", "why": "Por qué: ", "badge": "DESTACADO",
       "calWeek": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
       "calTitle": function (y, m) { return m + " · " + y; }
     },
     "ja": {
-      "dateSub": "デイリーブリーフィング", "calBtn": "バックナンバー", "calFoot": "点のついた日付は保存された号があります",
+      "dateSub": "デイリーブリーフィング", "calBtn": "バックナンバー", "calFoot": "点のついた日付は保存された号があります", "toTop": "ページの先頭へ",
       "tag": "続報", "why": "見どころ：", "badge": "特集",
       "calWeek": ["日", "月", "火", "水", "木", "金", "土"],
       "calTitle": function (y, m) { return y + "年" + m + "月"; }
@@ -476,6 +502,9 @@
     var cw = document.getElementById("calWeek");
     if (cw) { cw.innerHTML = ""; i18n.calWeek.forEach(function (w) { var s = document.createElement("span"); s.textContent = w; cw.appendChild(s); }); }
     var cf = document.getElementById("calFoot"); if (cf) cf.textContent = i18n.calFoot;
+    // 回到顶部按钮的无障碍标签（随语言切换）
+    var tt = document.getElementById("toTop");
+    if (tt) { tt.setAttribute("aria-label", i18n.toTop); tt.title = i18n.toTop; }
     // 语言切换器（国旗触发 + 下拉）
     var ls = document.getElementById("langSwitch");
     if (ls) {
@@ -612,12 +641,36 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) toggle(false); });
   }
 
+  /* ===== 回到顶部（右下角浮动按钮：滚动超过 420px 淡入，点击平滑回顶） ===== */
+  function initToTop() {
+    var btn = document.getElementById("toTop");
+    if (!btn) return;
+    var ticking = false;
+    function sync() {
+      ticking = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      btn.classList.toggle("show", y > 420);
+    }
+    // 滚动监听用 rAF 节流，避免高频触发重排
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(sync); }
+    }, { passive: true });
+    window.addEventListener("resize", sync);
+    btn.addEventListener("click", function () {
+      var reduce = false;
+      try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+      window.scrollTo({ top: 0, left: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+    sync();
+  }
+
   /* ===== 启动 ===== */
   function boot() {
     curLang = detectLang();
     renderChrome(curLang);
     renderContent(curLang);
     initCalendar();
+    initToTop();
     // 关闭语言下拉：点击外部 / Esc
     document.addEventListener("click", function (e) {
       var ls = document.getElementById("langSwitch");
